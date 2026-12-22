@@ -1,99 +1,140 @@
 [
   {
     "slug": "south-indian-filter-coffee-chicory-edit",
-    "issueTag": "EDIT 01 · BREWS",
+    "issueTag": "01 · BREWS",
     "category": "brews",
     "categoryLabel": "Coffee & Tea",
     "title": "Roasted 80:20 Filter Coffee Powder",
-    "subtitle": "Slow-roasted Arabica & Peaberry with classic Tamil Nadu chicory body for thick morning decoction.",
-    "valueTier": "Monthly Staple Pick",
-    "packContext": "500g Fresh-Seal Pack · Pantry Favorite",
+    "subtitle": "Slow-roasted Arabica & Peaberry with classic chicory body for thick brass-davara morning froth.",
+    "valueTier": "Monthly Staple",
+    "packContext": "500g Fresh-Seal Pack",
+    "restockCycle": "Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
     "image": "images/filter-coffee.jpg",
     "ogImage": "og/filter-coffee.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=south+indian+filter+coffee+powder+80+20+chicory&tag=vegafinds-21",
     "regionFocus": "Chennai · Coimbatore · Madurai",
-    "editorialStory": "In almost every Tamil Nadu household, the day does not truly begin until the aroma of fresh decoction moves through the kitchen. We curated this classic 80:20 coffee-to-chicory roast profile for families who want that thick, brass-davara froth without bitterness or stale supermarket shelf notes.",
-    "whyItMadeTheEdit": "Consistent medium-dark grind calibrated specifically for traditional stainless steel and brass South Indian coffee filters—no channeling, no watery first drip, and rich aroma even with toned milk.",
+    "editorialStory": "In almost every Tamil Nadu home, the morning starts with fresh decoction. We selected this classic 80:20 coffee-to-chicory roast profile for thick, brass-davara froth without bitterness or stale shelf notes.",
+    "whyItMadeTheEdit": "Medium-dark grind tuned specifically for traditional stainless steel and brass South Indian coffee filters—zero channeling and rich aroma even with toned milk.",
     "highlights": [
       "Balanced 80% roasted coffee beans & 20% slow-roasted chicory",
-      "Fine-medium grind tuned for traditional brass & steel drip filters",
-      "Pairs effortlessly with farm-fresh cow milk or toned morning milk"
+      "Fine-medium grind calibrated for brass & steel drip filters",
+      "Foil-sealed pouch guards aroma against coastal humidity"
     ],
-    "bestFor": "Families seeking cafe-grade morning kapi ritual at home every single day.",
-    "skipIf": "You prefer black pour-over coffee without chicory sweetness or body.",
+    "bestFor": "Families wanting reliable hotel-style morning filter kaapi every day.",
+    "skipIf": "You strictly drink black pour-over coffee without chicory.",
     "specNotes": {
-      "build": "Nitrogen-flushed foil pouch designed to lock in volatile roast aromatics against coastal Tamil Nadu humidity.",
-      "ritual": "Use 3–4 heaped teaspoons in the upper chamber, lightly tamp, pour off-boil water, and let rest 15 minutes.",
-      "verdict": "The most reliable monthly maligai restock for households drinking two or more rounds of filter coffee daily."
+      "build": "Nitrogen-flushed foil pouch that locks in volatile roast aromatics.",
+      "ritual": "3–4 heaped spoons, lightly tamp, pour off-boil water, rest 15 mins.",
+      "verdict": "The most reliable monthly coffee restock for South Indian kitchens."
     },
     "craftScores": [
       { "label": "Aroma & Body", "score": 94 },
       { "label": "Daily Value", "score": 91 },
-      { "label": "Freshness Seal", "score": 88 }
+      { "label": "Humidity Seal", "score": 88 }
     ],
-    "featured": true,
-    "comparisonGroup": "morning-brews"
+    "featured": true
+  },
+  {
+    "slug": "strong-assam-ctc-cardamom-morning-tea",
+    "issueTag": "02 · BREWS",
+    "category": "brews",
+    "categoryLabel": "Coffee & Tea",
+    "title": "Single-Origin Assam CTC Tea Dust",
+    "subtitle": "Brisk, malty milk tea blend built for rich amber kadak chai with crushed cardamom and ginger.",
+    "valueTier": "Daily Ritual",
+    "packContext": "500g Airtight Pack",
+    "restockCycle": "Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
+    "image": "images/assam-tea.jpg",
+    "ogImage": "og/assam-tea.jpg",
+    "affiliateUrl": "https://www.amazon.in/s?k=assam+ctc+tea+powder+strong+cardamom+500g&tag=vegafinds-21",
+    "regionFocus": "4:30 PM Tea-Time Staple",
+    "editorialStory": "Every Tamil Nadu home splits between coffee mornings and 4:30 PM tea breaks. This brisk Assam CTC selection brings deep amber liquor and malty strength that pairs cleanly with simmering milk and crushed elaichi.",
+    "whyItMadeTheEdit": "Clean granular cut gives deeper color with less leaf per cup, stretching each 500g pack noticeably further.",
+    "highlights": [
+      "Brisk Assam CTC grains for deep amber milk-tea strength",
+      "Stands up to crushed green cardamom and fresh ginger",
+      "High cup yield per 500g pack for daily family hosting"
+    ],
+    "bestFor": "Families hosting evening tea conversations and kadak chai lovers.",
+    "skipIf": "You drink delicate unblended green or floral teas without milk.",
+    "specNotes": {
+      "build": "Airtight inner pouch ready to decant into a steel or tin caddy.",
+      "ritual": "Simmer 2 mins with crushed elaichi before adding milk; strain high.",
+      "verdict": "Unbeatable evening warmth beside our 80:20 filter coffee pick."
+    },
+    "craftScores": [
+      { "label": "Color & Strength", "score": 93 },
+      { "label": "Cup Yield", "score": 92 },
+      { "label": "Spice Pairing", "score": 90 }
+    ],
+    "featured": false
   },
   {
     "slug": "cold-processed-herbal-sandalwood-bath-bars",
-    "issueTag": "EDIT 02 · BATH",
+    "issueTag": "03 · BATH",
     "category": "bath",
     "categoryLabel": "Soaps & Bath",
-    "title": "Botanical Sandalwood & Vetiver Bath Bars",
-    "subtitle": "Gentle cold-processed everyday bars crafted for humid South Indian summers and hard water.",
-    "valueTier": "Family Pack Pick",
-    "packContext": "Set of 4 Bars · Everyday Bath Care",
+    "title": "Sandalwood & Vetiver Bath Bars",
+    "subtitle": "Firm cold-processed everyday bath soaps suited for humid Tamil Nadu summers and hard water.",
+    "valueTier": "Family Pack",
+    "packContext": "Pack of 4 Bars (125g each)",
+    "restockCycle": "Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
     "image": "images/herbal-soaps.jpg",
     "ogImage": "og/herbal-soaps.jpg",
-    "affiliateUrl": "https://www.amazon.in/s?k=natural+sandalwood+vetiver+bath+soap+pack&tag=vegafinds-21",
-    "regionFocus": "Coastal & Humid Climates",
-    "editorialStory": "Most supermarket soaps strip the skin dry after a single shower—especially when battling Chennai humidity and borewell water. This botanical bath bar curation blends traditional cooling vetiver, mild sandalwood notes, and plant-derived oils that rinse clean without leaving heavy residue.",
-    "whyItMadeTheEdit": "Long-lasting firm bar structure that doesn't turn mushy in humid bathrooms, delivering an understated, calming scent suited to the whole household.",
+    "affiliateUrl": "https://www.amazon.in/s?k=natural+sandalwood+vetiver+bath+soap+pack+of+4&tag=vegafinds-21",
+    "regionFocus": "Coastal & Hard-Water Ready",
+    "editorialStory": "Most commercial soaps leave skin dry after a single shower—especially with borewell water and coastal humidity. This sandalwood-and-vetiver bath bar curation rinses clean without heavy film.",
+    "whyItMadeTheEdit": "Dense cured bar structure that stays firm in humid bathrooms and offers a calm, natural aroma for everyone at home.",
     "highlights": [
-      "Plant-oil base formulated for clean rinsing even in hard water",
-      "Cooling vetiver and warm sandalwood aroma profile",
-      "Dense cured bar that outlasts typical glossy detergent soaps"
+      "Plant-oil base formulated to rinse cleanly in hard water",
+      "Cooling vetiver and understated sandalwood notes",
+      "Long-lasting firm bar resists melting in humid trays"
     ],
-    "bestFor": "Households upgrading their monthly soap stack to gentler, skin-respecting daily bars.",
+    "bestFor": "Households upgrading monthly soap stacks to gentler daily bars.",
     "skipIf": "You strictly prefer fragrance-free liquid body washes.",
     "specNotes": {
-      "build": "Firmly milled bars wrapped in minimal paper cartons—easy to stack in dry departmental storage shelves.",
-      "ritual": "Rest on a slotted travertine or wooden soap dish between showers to extend bar life by up to 30%.",
-      "verdict": "An effortless daily upgrade that turns a routine morning bath into a calm, grounding ritual."
+      "build": "Firmly milled bars wrapped in minimal paper cartons.",
+      "ritual": "Keep on a slotted soap tray between showers to extend bar life.",
+      "verdict": "A simple, skin-respecting upgrade for every bathroom shelf."
     },
     "craftScores": [
       { "label": "Skin Gentleness", "score": 92 },
-      { "label": "Humidity Longevity", "score": 89 },
-      { "label": "Everyday Value", "score": 87 }
+      { "label": "Bar Longevity", "score": 89 },
+      { "label": "Family Value", "score": 87 }
     ],
     "featured": false
   },
   {
     "slug": "front-load-liquid-laundry-detergent-edit",
-    "issueTag": "EDIT 03 · LAUNDRY",
+    "issueTag": "04 · LAUNDRY",
     "category": "laundry",
     "categoryLabel": "Detergents & Home",
     "title": "Low-Suds Front-Load Liquid Detergent",
-    "subtitle": "Concentrated enzyme-powered wash care that lifts sweat & spice stains while protecting cottons.",
-    "valueTier": "Smart Bulk Pick",
-    "packContext": "2L Refill Bottle / Pouch · Home Care",
+    "subtitle": "Concentrated enzyme wash liquid that removes sweat & spice stains with zero white powder marks.",
+    "valueTier": "Bulk Refill",
+    "packContext": "2L Refill Pouch / Bottle",
+    "restockCycle": "Monthly",
+    "householdSizes": ["family4", "joint"],
     "image": "images/laundry-detergent.jpg",
     "ogImage": "og/laundry-detergent.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=front+load+liquid+laundry+detergent+2l+refill&tag=vegafinds-21",
-    "regionFocus": "All Tamil Nadu Households",
-    "editorialStory": "Cotton shirts, school uniforms, and silk-blend sarees take a beating in tropical heat. Switching from chalky powder detergents to a concentrated low-suds liquid keeps washing machine drums spotless, dissolves cleanly in cool water, and prevents white residue on dark fabrics.",
-    "whyItMadeTheEdit": "Zero clumping during monsoon months, gentle on fabric dyes, and noticeably fewer rinse cycles required—saving both water and monthly electricity bills.",
+    "regionFocus": "Machine-Safe · Zero Residue",
+    "editorialStory": "Cotton shirts, school uniforms, and silk-blend wear take constant strain in tropical heat. Switching from chalky powder to concentrated low-suds liquid keeps drums spotless and protects dark dyes.",
+    "whyItMadeTheEdit": "Never clumps during monsoon months, dissolves instantly in cold water, and cuts rinse cycles to save water.",
     "highlights": [
-      "Low-foaming formula engineered to protect front-load & top-load pumps",
-      "Dissolves instantly in cold water with zero chalky residue",
-      "Subtle fresh linen finish that doesn't overpower clothing"
+      "Low-foaming formula protects front-load & top-load pumps",
+      "Instant cold-water dissolve — zero chalky streaks",
+      "Monsoon-friendly liquid never clumps in storage"
     ],
-    "bestFor": "Families doing daily laundry loads and tired of clogged detergent trays.",
-    "skipIf": "You exclusively hand-wash heavy denim and prefer high-lather bar soaps.",
+    "bestFor": "Families doing daily machine loads and wanting fresher cottons.",
+    "skipIf": "You exclusively hand-wash heavy denim with bar soaps.",
     "specNotes": {
-      "build": "Spill-free dosing cap with flexible refill pouch compatibility to reduce bathroom clutter.",
-      "ritual": "One cap handles a full 6–7 kg load; dab a drop directly onto collar lines 5 minutes before washing.",
-      "verdict": "Once your home switches to concentrated liquid care, going back to powdery buckets feels archaic."
+      "build": "Spill-free dosing cap with flexible refill pouch support.",
+      "ritual": "1 cap per 6–7 kg load; dab directly on collars before wash.",
+      "verdict": "Once switched to liquid care, chalky powders feel outdated."
     },
     "craftScores": [
       { "label": "Stain Removal", "score": 91 },
@@ -103,31 +144,69 @@
     "featured": false
   },
   {
+    "slug": "lemon-plant-based-dishwash-liquid-refill",
+    "issueTag": "05 · HOME CARE",
+    "category": "laundry",
+    "categoryLabel": "Detergents & Home",
+    "title": "Concentrated Lemon Dishwash Liquid",
+    "subtitle": "Grease-cutting lime formula gentle on hands and effective on stainless steel, brass & cast iron.",
+    "valueTier": "Kitchen Value",
+    "packContext": "1L / 1.8L Refill Pack",
+    "restockCycle": "Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
+    "image": "images/dishwash-home.jpg",
+    "ogImage": "og/dishwash-home.jpg",
+    "affiliateUrl": "https://www.amazon.in/s?k=lemon+dishwash+liquid+refill+pack+1l&tag=vegafinds-21",
+    "regionFocus": "South Indian Cooking Grease",
+    "editorialStory": "Coconut oil, gingelly tadka, and sambar residue demand a dishwash gel that cuts oil quickly without drying out hands after three rounds of vessels a day.",
+    "whyItMadeTheEdit": "One drop foams cleanly on steel plates and cookware, leaves zero chalky white film like dish bars, and rinses fast in hard water.",
+    "highlights": [
+      "Fast grease-cut on tadka pans, steel tiffins & glassware",
+      "Leaves no stubborn white residue on dark cookware",
+      "High-yield refill pouch keeps monthly sink costs lean"
+    ],
+    "bestFor": "Daily cooking homes wanting spotless vessels without harsh hands.",
+    "skipIf": "You only run an automatic dishwasher using salt/tabs.",
+    "specNotes": {
+      "build": "Easy-pour refill spout made for countertop glass pumps.",
+      "ritual": "Dilute 1 spoon in a small bowl with water for daily scrub rounds.",
+      "verdict": "Cleaner sinks, happier hands, and lasts all month long."
+    },
+    "craftScores": [
+      { "label": "Grease Cutting", "score": 94 },
+      { "label": "Hand Comfort", "score": 89 },
+      { "label": "Refill Value", "score": 92 }
+    ],
+    "featured": false
+  },
+  {
     "slug": "ayurvedic-clove-herbal-toothpaste-edit",
-    "issueTag": "EDIT 04 · ORAL CARE",
+    "issueTag": "06 · ORAL CARE",
     "category": "oral",
     "categoryLabel": "Oral Care",
-    "title": "Herbal Clove & Mint Daily Toothpaste",
-    "subtitle": "Balanced botanical oral care built for daily freshness without harsh artificial foaming agents.",
-    "valueTier": "Essential Daily Pick",
-    "packContext": "Twin Family Tube Pack · Oral Care",
+    "title": "Herbal Clove & Mint Family Toothpaste",
+    "subtitle": "Balanced botanical paste built for crisp daily freshness without harsh stinging foam.",
+    "valueTier": "Family Twin Pack",
+    "packContext": "Twin Pack (2 × 200g)",
+    "restockCycle": "Bi-Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
     "image": "images/oral-care.jpg",
     "ogImage": "og/oral-care.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=herbal+clove+ayurvedic+toothpaste+family+pack&tag=vegafinds-21",
     "regionFocus": "Multi-Generation Homes",
-    "editorialStory": "Oral care is the quietest line item on the monthly departmental store list—and the one you touch twice every day. We highlighted this clove-and-botanical formulation for striking the rare balance between traditional South Indian herbal comfort and crisp, modern morning freshness.",
-    "whyItMadeTheEdit": "Gentle polishing profile with warm clove notes that leave the palate calm rather than stinging, making it a dependable twin-pack staple for adults and teens alike.",
+    "editorialStory": "Oral care is the quietest line on the monthly maligai sheet—yet touched twice every day. We picked this clove-and-mint blend for balancing traditional herbal comfort with crisp morning freshness.",
+    "whyItMadeTheEdit": "Gentle polishing profile with warm clove notes that leave the palate calm rather than stinging.",
     "highlights": [
-      "Clove, neem, and crisp mint botanical blend for lasting freshness",
-      "Smooth low-abrasion paste suited for daily twice-a-day brushing",
-      "Convenient twin-tube pack cuts down mid-month store runs"
+      "Clove, neem & crisp mint botanical blend for daily freshness",
+      "Smooth low-abrasion paste gentle on everyday enamel",
+      "Twin family tubes cut down mid-month store runs"
     ],
-    "bestFor": "Households that want herbal ingredients without an overly bitter medicinal aftertaste.",
-    "skipIf": "Your dentist has prescribed a specialized medicated desensitizing paste.",
+    "bestFor": "Families wanting herbal comfort without a bitter aftertaste.",
+    "skipIf": "Your dentist prescribed a clinical desensitizing paste.",
     "specNotes": {
-      "build": "Recyclable flip-cap family tubes designed to stand neatly on narrow bathroom ledges.",
-      "ritual": "Use a pea-sized ribbon on a soft-bristled brush for two unhurried minutes morning and night.",
-      "verdict": "A clean, dependable daily staple that earns its permanent spot on the monthly restock sheet."
+      "build": "Recyclable stand-up tubes built for narrow vanity ledges.",
+      "ritual": "Pea-sized ribbon twice daily with a soft-bristled brush.",
+      "verdict": "Dependable, approachable everyday care for every generation."
     },
     "craftScores": [
       { "label": "Ingredient Calm", "score": 90 },
@@ -138,30 +217,32 @@
   },
   {
     "slug": "wood-pressed-gingelly-sesame-oil-staple",
-    "issueTag": "EDIT 05 · PANTRY",
+    "issueTag": "07 · OILS & PANTRY",
     "category": "pantry",
     "categoryLabel": "Kitchen Staples",
-    "title": "Cold-Pressed Gingelly (Sesame) Oil",
-    "subtitle": "Unrefined, aromatic marachekku-style gingelly oil for idli podi, kara kuzhambu, and tempering.",
-    "valueTier": "Heritage Kitchen Pick",
-    "packContext": "1L Tin / Glass Bottle · Maligai Core",
+    "title": "Cold-Pressed Gingelly (Nallennai) Oil",
+    "subtitle": "Unrefined marachekku-style sesame oil for idli podi, kara kuzhambu & crisp dosa edges.",
+    "valueTier": "Heritage Staple",
+    "packContext": "1L Glass Bottle / Tin",
+    "restockCycle": "Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
     "image": "images/gingelly-oil.jpg",
     "ogImage": "og/gingelly-oil.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=wood+pressed+cold+pressed+gingelly+sesame+oil+tamil+nadu&tag=vegafinds-21",
-    "regionFocus": "Thanjavur · Erode · Madurai Tradition",
-    "editorialStory": "Ask any Tamil Nadu kitchen what separates an ordinary idli podi from an unforgettable one—the answer is always good nallennai. Cold-pressed in traditional slow mills without chemical solvents, this golden sesame oil retains its nutty perfume and natural depth for everyday cooking and pickles.",
-    "whyItMadeTheEdit": "Clean single-ingredient pressing with zero palm oil blending, zero artificial essence, and unmistakable aroma the moment it hits warm idli podi or mustard seeds.",
+    "regionFocus": "Thanjavur · Erode · Madurai",
+    "editorialStory": "Ask any Tamil Nadu kitchen what transforms simple idli podi into pure nostalgia—good nallennai. Slowly cold-pressed without chemical solvents, it retains full nutty aroma for cooking and pickles.",
+    "whyItMadeTheEdit": "Single-ingredient pressing with zero palm-oil blending and unmistakable aroma the second it touches warm mustard seeds.",
     "highlights": [
-      "Traditional slow cold-pressed (marachekku) extraction method",
-      "Rich golden color with naturally nutty, unrefined aroma",
-      "Essential for dosa, idli podi, vathal kuzhambu, and homemade pickles"
+      "Traditional slow wood-pressed (marachekku) extraction",
+      "Rich golden unrefined aroma with zero synthetic essence",
+      "Essential for dosa, idli podi, vathal kuzhambu & pickles"
     ],
-    "bestFor": "Home cooks who refuse to compromise on authentic South Indian flavor and purity.",
-    "skipIf": "You only need a neutral high-smoke-point oil for deep-frying western dishes.",
+    "bestFor": "Home cooks committed to authentic South Indian flavor.",
+    "skipIf": "You only need neutral oil for deep-frying western dishes.",
     "specNotes": {
-      "build": "Dark-tinted bottle or food-grade tin to protect delicate sesame antioxidants from sunlight.",
-      "ritual": "Store in a cool cupboard away from the stove flame; decant a week's supply into a small glass carafe.",
-      "verdict": "The single highest-impact flavor upgrade you can add to your monthly Amazon pantry order."
+      "build": "Protected bottle or food-grade tin to guard antioxidants.",
+      "ritual": "Store in a cool cupboard; decant weekly supply into a carafe.",
+      "verdict": "The highest-impact flavor upgrade on your monthly pantry list."
     },
     "craftScores": [
       { "label": "Purity & Aroma", "score": 96 },
@@ -171,38 +252,75 @@
     "featured": false
   },
   {
-    "slug": "strong-assam-ctc-cardamom-morning-tea",
-    "issueTag": "EDIT 06 · BREWS",
-    "category": "brews",
-    "categoryLabel": "Coffee & Tea",
-    "title": "Single-Origin Assam CTC Tea Dust",
-    "subtitle": "Brisk, malty evening & morning tea blend crafted for rich milky kadak chai with crushed cardamom.",
-    "valueTier": "Daily Ritual Pick",
-    "packContext": "500g Airtight Pack · Tea Caddy Edit",
-    "image": "images/assam-tea.jpg",
-    "ogImage": "og/assam-tea.jpg",
-    "affiliateUrl": "https://www.amazon.in/s?k=assam+ctc+tea+powder+strong+cardamom+500g&tag=vegafinds-21",
-    "regionFocus": "Evening Tea-Time Staple",
-    "editorialStory": "Every Tamil Nadu home divides into coffee mornings and 4:30 PM tea breaks. This robust Assam CTC selection brings deep amber liquor and malty strength that stands up proudly to simmering milk, crushed green cardamom, and a slice of fresh ginger on rainy evenings.",
-    "whyItMadeTheEdit": "Clean granular cut yields vibrant color and briskness with less leaf per cup, stretching your monthly pantry pack noticeably further.",
+    "slug": "cold-pressed-virgin-coconut-oil-edit",
+    "issueTag": "08 · OILS & PANTRY",
+    "category": "pantry",
+    "categoryLabel": "Kitchen Staples",
+    "title": "Cold-Pressed Virgin Coconut Oil",
+    "subtitle": "Crystal-clear unrefined coconut oil for South Indian tempering, avial, hair & baby care.",
+    "valueTier": "Multi-Use Pick",
+    "packContext": "500ml / 1L Wide-Mouth Jar",
+    "restockCycle": "Bi-Monthly",
+    "householdSizes": ["couple", "family4", "joint"],
+    "image": "images/coconut-oil.jpg",
+    "ogImage": "og/coconut-oil.jpg",
+    "affiliateUrl": "https://www.amazon.in/s?k=cold+pressed+virgin+coconut+oil+glass+jar+1l&tag=vegafinds-21",
+    "regionFocus": "Pollachi · Kanyakumari Tradition",
+    "editorialStory": "A single pure jar serves three corners of a Tamil Nadu household: fragrant avial and vegetable poriyal in the kitchen, weekend head massage, and gentle everyday skin nourishment.",
+    "whyItMadeTheEdit": "Clean sweet fresh-coconut aroma with zero smoky copra burn or mineral-oil dilution.",
     "highlights": [
-      "Brisk Assam CTC grains delivering deep amber milk-tea color",
-      "Clean malty backbone designed for cardamom and fresh ginger infusions",
-      "High cup yield per 500g pack for generous family hosting"
+      "Cold-pressed from fresh white kernels with light sweet aroma",
+      "Versatile for coastal cooking, hair care & dry skin",
+      "Wide-mouth packaging stays practical in cool winter mornings"
     ],
-    "bestFor": "Families hosting evening tea conversations and lovers of rich kadak chai.",
-    "skipIf": "You drink delicate unblended white or floral green teas without milk.",
+    "bestFor": "Homes wanting one honest multi-purpose pure coconut oil jar.",
+    "skipIf": "You strongly dislike coconut aroma in savory dishes.",
     "specNotes": {
-      "build": "Airtight inner pouch ready to transfer straight into a classic steel or tin tea caddy.",
-      "ritual": "Simmer with crushed elaichi for 2 minutes before adding milk; strain high for gentle aeration.",
-      "verdict": "Unbeatable afternoon comfort—and a reliable companion to our 80:20 filter coffee edit."
+      "build": "Sealed glass or wide-mouth food-grade jar for easy scooping.",
+      "ritual": "Naturally solidifies below 24°C — warm gently in palm or sunlit counter.",
+      "verdict": "Pure everyday versatility that pays for itself in one bottle."
     },
     "craftScores": [
-      { "label": "Color & Strength", "score": 93 },
-      { "label": "Cup Yield", "score": 92 },
-      { "label": "Spice Pairing", "score": 90 }
+      { "label": "Clarity & Purity", "score": 95 },
+      { "label": "Multi-Use Utility", "score": 96 },
+      { "label": "Packaging", "score": 89 }
     ],
-    "featured": false,
-    "comparisonGroup": "morning-brews"
+    "featured": false
+  },
+  {
+    "slug": "aged-ponni-parboiled-rice-monthly-bag",
+    "issueTag": "09 · OILS & PANTRY",
+    "category": "pantry",
+    "categoryLabel": "Kitchen Staples",
+    "title": "Aged South Indian Ponni Boiled Rice",
+    "subtitle": "Soft, fluffy, non-sticky everyday meal rice ideal for sambar sadam, rasam & curd rice.",
+    "valueTier": "Core Grain Bag",
+    "packContext": "5kg / 10kg Family Bag",
+    "restockCycle": "Monthly",
+    "householdSizes": ["family4", "joint"],
+    "image": "images/ponni-rice.jpg",
+    "ogImage": "og/ponni-rice.jpg",
+    "affiliateUrl": "https://www.amazon.in/s?k=aged+ponni+boiled+rice+5kg+tamil+nadu&tag=vegafinds-21",
+    "regionFocus": "Delta · Cauvery Classic",
+    "editorialStory": "Nothing anchors a Tamil Nadu lunch plate quite like properly aged Ponni boiled rice—fluffy individual grains that hold warm sambar and rasam gracefully without turning mushy.",
+    "whyItMadeTheEdit": "Consistent grain length, clean double-sorted bag with minimal broken rice, and dependable water ratio every single day.",
+    "highlights": [
+      "Properly aged grains cook fluffy, soft, and cleanly separated",
+      "Reliable everyday companion for sambar, rasam & thayir sadam",
+      "Cleanly sorted family bag delivered straight to your doorstep"
+    ],
+    "bestFor": "Families saving heavy supermarket trips with doorstep rice delivery.",
+    "skipIf": "You only cook long-grain basmati biryani rice.",
+    "specNotes": {
+      "build": "Woven pantry sack that breathes to prevent moisture trapping.",
+      "ritual": "Rinse twice and soak 20 minutes before pressure cooking for soft grains.",
+      "verdict": "The true backbone of every monthly Tamil Nadu maligai order."
+    },
+    "craftScores": [
+      { "label": "Grain Consistency", "score": 93 },
+      { "label": "Taste & Softness", "score": 94 },
+      { "label": "Delivery Convenience", "score": 96 }
+    ],
+    "featured": false
   }
 ]

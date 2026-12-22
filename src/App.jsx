@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import productsData from './data/products.json';
-import { getSavedSlugs, setSavedSlugs } from './utils/storage.js';
+import baseProducts from './data/products.json';
+import {
+  getCustomProducts,
+  getDeletedSlugs,
+  getSavedSlugs,
+  mergeCatalog,
+  setCustomProducts,
+  setDeletedSlugs,
+  setProductOverrides,
+  setSavedSlugs
+} from './utils/storage.js';
 import { stripBasePath, withBasePath } from './utils/path.js';
 import { decodeDraftFromParam } from './utils/shareLinkCodec.js';
+import { trackEvent } from './utils/analytics.js';
 import EditorialHeader from './components/EditorialHeader.jsx';
 import EditorialFooter from './components/EditorialFooter.jsx';
 import SavedDrawer from './components/SavedDrawer.jsx';
@@ -26,6 +36,7 @@ function readRoute() {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
+  const [catalog, setCatalog] = useState(() => mergeCatalog(baseProducts));
   const [savedSlugs, setSavedSlugsState] = useState(() => getSavedSlugs());
   const [savedOpen, setSavedOpen] = useState(false);
   const [shareState, setShareState] = useState({ open: false, product: null, shareUrl: '' });
@@ -50,7 +61,34 @@ export default function App() {
 
   const notify = (msg) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 2600);
+    setTimeout(() => setToast(''), 2800);
+  };
+
+  const refreshCatalog = () => setCatalog(mergeCatalog(baseProducts));
+
+  const handleAddProduct = (newProduct) => {
+    const existingCustom = getCustomProducts().filter((p) => p.slug !== newProduct.slug);
+    setCustomProducts([{ ...newProduct, isLocal: true }, ...existingCustom]);
+    // Also remove from deleted list if re-added
+    setDeletedSlugs(getDeletedSlugs().filter((s) => s !== newProduct.slug));
+    refreshCatalog();
+  };
+
+  const handleDeleteProduct = (slug) => {
+    setCustomProducts(getCustomProducts().filter((p) => p.slug !== slug));
+    const deleted = new Set(getDeletedSlugs());
+    deleted.add(slug);
+    setDeletedSlugs([...deleted]);
+    refreshCatalog();
+    notify('Removed product from live catalog.');
+  };
+
+  const handleResetCatalog = () => {
+    setCustomProducts([]);
+    setDeletedSlugs([]);
+    setProductOverrides({});
+    refreshCatalog();
+    notify('Local changes reset to published GitHub catalog.');
   };
 
   const toggleSave = (slug) => {
@@ -58,28 +96,45 @@ export default function App() {
       const exists = prev.includes(slug);
       const next = exists ? prev.filter((s) => s !== slug) : [...prev, slug];
       setSavedSlugs(next);
-      notify(exists ? 'Removed from Saved Edit' : 'Added to Saved Edit');
+      notify(exists ? 'Removed from My Monthly List' : 'Added to My Monthly List');
       return next;
     });
   };
 
+  const handleAddBundle = (slugs) => {
+    setSavedSlugsState((prev) => {
+      const next = [...new Set([...prev, ...slugs])];
+      setSavedSlugs(next);
+      notify(`Added ${slugs.length} monthly staples to your list!`);
+      return next;
+    });
+    setSavedOpen(true);
+  };
+
   const savedProducts = useMemo(
-    () => productsData.filter((p) => savedSlugs.includes(p.slug)),
-    [savedSlugs]
+    () => catalog.filter((p) => savedSlugs.includes(p.slug)),
+    [catalog, savedSlugs]
   );
 
-  // Decode Mode A instant preview link when on /preview?d=...
   const draftPreview = useMemo(() => {
     if (!route.startsWith('/preview')) return null;
     const params = new URLSearchParams(window.location.search);
     return decodeDraftFromParam(params.get('d'));
   }, [route]);
 
+  // Track page view on product pages
+  useEffect(() => {
+    if (route.startsWith('/p/')) {
+      const slug = route.replace('/p/', '').replace(/\/+$/, '');
+      if (slug) trackEvent('page_view', slug);
+    }
+  }, [route]);
+
   let content;
   if (route.startsWith('/p/')) {
     const slug = route.replace('/p/', '').replace(/\/+$/, '');
-    const product = productsData.find((p) => p.slug === slug);
-    const related = productsData.filter((p) => p.slug !== slug);
+    const product = catalog.find((p) => p.slug === slug);
+    const related = catalog.filter((p) => p.slug !== slug);
     content = (
       <ProductDetailPage
         product={product}
@@ -94,7 +149,7 @@ export default function App() {
     content = (
       <ProductDetailPage
         product={draftPreview}
-        relatedProducts={productsData.slice(0, 3)}
+        relatedProducts={catalog.slice(0, 3)}
         isSaved={false}
         onToggleSave={toggleSave}
         onOpenShare={(prod, url) => setShareState({ open: true, product: prod, shareUrl: url })}
@@ -104,14 +159,23 @@ export default function App() {
   } else if (route.startsWith('/collections')) {
     content = (
       <CollectionsPage
-        products={productsData}
+        products={catalog}
         savedSlugs={savedSlugs}
         onToggleSave={toggleSave}
         navigate={navigate}
       />
     );
   } else if (route.startsWith('/studio')) {
-    content = <LinkStudioPage onNotify={notify} />;
+    content = (
+      <LinkStudioPage
+        products={catalog}
+        onAddProduct={handleAddProduct}
+        onDeleteProduct={handleDeleteProduct}
+        onResetCatalog={handleResetCatalog}
+        onOpenProduct={(slug) => navigate(`/p/${slug}`)}
+        onNotify={notify}
+      />
+    );
   } else if (route.startsWith('/partner')) {
     content = <PartnerPage />;
   } else if (route.startsWith('/legal')) {
@@ -119,9 +183,10 @@ export default function App() {
   } else {
     content = (
       <HomePage
-        products={productsData}
+        products={catalog}
         savedSlugs={savedSlugs}
         onToggleSave={toggleSave}
+        onAddBundle={handleAddBundle}
         navigate={navigate}
         onOpenSaved={() => setSavedOpen(true)}
       />

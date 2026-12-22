@@ -19,9 +19,9 @@ const CATEGORY_RULES = [
   {
     key: 'laundry',
     label: 'Detergents & Home',
-    keywords: ['detergent', 'laundry', 'liquid', 'wash', 'surf', 'ariel', 'tide', 'fabric', 'softener', 'dishwash', 'vim', 'cleaner', 'floor', 'harpic', 'lizol', 'comfort', 'front-load', 'top-load'],
-    imageFor: () => 'images/laundry-detergent.jpg',
-    ogFor: () => 'og/laundry-detergent.jpg'
+    keywords: ['detergent', 'laundry', 'liquid', 'wash', 'surf', 'ariel', 'tide', 'fabric', 'softener', 'dishwash', 'vim', 'pril', 'cleaner', 'floor', 'harpic', 'lizol', 'comfort', 'front-load', 'top-load', 'utensil'],
+    imageFor: (text) => (text.includes('dish') || text.includes('vim') || text.includes('pril') || text.includes('utensil') ? 'images/dishwash-home.jpg' : 'images/laundry-detergent.jpg'),
+    ogFor: (text) => (text.includes('dish') || text.includes('vim') || text.includes('pril') || text.includes('utensil') ? 'og/dishwash-home.jpg' : 'og/laundry-detergent.jpg')
   },
   {
     key: 'oral',
@@ -33,9 +33,17 @@ const CATEGORY_RULES = [
   {
     key: 'pantry',
     label: 'Kitchen Staples',
-    keywords: ['oil', 'gingelly', 'sesame', 'nallennai', 'coconut-oil', 'groundnut', 'ghee', 'rice', 'ponni', 'dal', 'dhal', 'masala', 'spice', 'turmeric', 'chilli', 'pepper', 'sugar', 'jaggery', 'atta', 'flour', 'salt', 'tamarind', 'podi', 'idli', 'dosa', 'rava', 'millets'],
-    imageFor: () => 'images/gingelly-oil.jpg',
-    ogFor: () => 'og/gingelly-oil.jpg'
+    keywords: ['oil', 'gingelly', 'sesame', 'nallennai', 'coconut', 'groundnut', 'ghee', 'rice', 'ponni', 'dal', 'dhal', 'masala', 'spice', 'turmeric', 'chilli', 'pepper', 'sugar', 'jaggery', 'atta', 'flour', 'salt', 'tamarind', 'podi', 'idli', 'dosa', 'rava', 'millets'],
+    imageFor: (text) => {
+      if (text.includes('coconut')) return 'images/coconut-oil.jpg';
+      if (text.includes('rice') || text.includes('ponni') || text.includes('dal') || text.includes('atta') || text.includes('rava')) return 'images/ponni-rice.jpg';
+      return 'images/gingelly-oil.jpg';
+    },
+    ogFor: (text) => {
+      if (text.includes('coconut')) return 'og/coconut-oil.jpg';
+      if (text.includes('rice') || text.includes('ponni') || text.includes('dal') || text.includes('atta') || text.includes('rava')) return 'og/ponni-rice.jpg';
+      return 'og/gingelly-oil.jpg';
+    }
   }
 ];
 

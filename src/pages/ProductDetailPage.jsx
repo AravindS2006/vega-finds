@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Bookmark, Share2, ShieldCheck } from 'lucide-r
 import { siteConfig } from '../data/siteConfig.js';
 import { resolveAsset } from '../utils/path.js';
 import { buildPermanentProductUrl } from '../utils/shareLinkCodec.js';
+import { trackEvent } from '../utils/analytics.js';
 import ProductCard from '../components/ProductCard.jsx';
 
 export default function ProductDetailPage({
@@ -92,6 +93,7 @@ export default function ProductDetailPage({
                   className="btn-primary"
                   id="product-amazon-cta"
                   style={{ width: '100%' }}
+                  onClick={() => trackEvent('outbound_click', product.slug, 'detail_cta')}
                 >
                   <span>Check Latest Price on Amazon.in</span>
                   <ArrowUpRight size={17} />

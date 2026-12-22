@@ -1,12 +1,13 @@
-import { ArrowUpRight, Bookmark, Check, Plus, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { resolveAsset, withBasePath } from '../utils/path.js';
+import { trackEvent } from '../utils/analytics.js';
 
 export default function ProductCard({ product, isSaved, onToggleSave, onOpenProduct }) {
   const productHref = withBasePath(`/p/${product.slug}/`);
 
   return (
-    <article className="store-card">
-      <div className="store-card-media">
+    <article className="retail-card">
+      <div className="retail-media">
         <a
           href={productHref}
           onClick={(e) => {
@@ -15,34 +16,27 @@ export default function ProductCard({ product, isSaved, onToggleSave, onOpenProd
           }}
           aria-label={`View details for ${product.title}`}
         >
-          <img
-            src={resolveAsset(product.image)}
-            alt={product.title}
-            loading="lazy"
-          />
+          <img src={resolveAsset(product.image)} alt={product.title} loading="lazy" />
         </a>
-        <span className="store-tier-badge">{product.valueTier}</span>
+        {product.isLocal && <span className="retail-local-tag">NEW</span>}
         <button
           type="button"
-          className={`list-toggle-btn ${isSaved ? 'saved' : ''}`}
+          className={`retail-list-btn ${isSaved ? 'saved' : ''}`}
           onClick={() => onToggleSave(product.slug)}
           aria-label={isSaved ? 'Remove from monthly list' : 'Add to monthly list'}
-          title={isSaved ? 'In your monthly list' : 'Add to monthly list'}
         >
-          {isSaved ? <Check size={14} /> : <Plus size={14} />}
-          <span>{isSaved ? 'In List' : 'Add'}</span>
+          {isSaved ? <Check size={13} /> : <Plus size={13} />}
+          <span>{isSaved ? 'Saved' : 'List'}</span>
         </button>
       </div>
 
-      <div className="store-card-body">
-        <div className="store-card-meta">
-          <span className="store-aisle-pill">{product.categoryLabel}</span>
-          <span className="store-restock-note">
-            <RefreshCw size={11} /> Monthly Restock
-          </span>
+      <div className="retail-body">
+        <div className="retail-meta-line">
+          <span>{product.categoryLabel}</span>
+          <span>{product.restockCycle || 'Monthly'}</span>
         </div>
 
-        <h3 className="store-card-title">
+        <h3 className="retail-title">
           <a
             href={productHref}
             onClick={(e) => {
@@ -54,32 +48,32 @@ export default function ProductCard({ product, isSaved, onToggleSave, onOpenProd
           </a>
         </h3>
 
-        <p className="store-card-pack">{product.packContext}</p>
-        <p className="store-card-desc">{product.subtitle}</p>
+        <div className="retail-pack">{product.packContext} · {product.valueTier}</div>
+        <p className="retail-desc">{product.subtitle}</p>
 
-        <div className="store-card-actions">
+        <div className="retail-actions">
           <a
             href={product.affiliateUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="btn-primary store-buy-btn"
+            className="btn-primary retail-cta"
+            onClick={() => trackEvent('outbound_click', product.slug, 'card')}
           >
             <span>Check Price</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={14} />
           </a>
           <a
             href={productHref}
-            className="btn-outline store-guide-btn"
+            className="retail-details-link"
             onClick={(e) => {
               e.preventDefault();
               onOpenProduct(product.slug);
             }}
           >
-            <Bookmark size={14} style={{ display: 'none' }} />
-            <span>Why Pick</span>
+            Review →
           </a>
         </div>
-        <div className="store-paid-note">Paid link · Opens Amazon.in</div>
+        <div className="retail-paid-note">Paid link · Amazon.in</div>
       </div>
     </article>
   );

@@ -1,22 +1,35 @@
 [
   {
-    "id": "monthly-maligai-edit",
-    "issueTag": "COLLECTION 01",
-    "title": "The Monthly Maligai Basket",
-    "subtitle": "Five thoughtfully vetted household staples that replace impulse supermarket aisles with calm, dependable quality.",
+    "id": "monthly-maligai-family",
+    "issueTag": "BUNDLE 01 · FAMILY OF 4",
+    "title": "The Complete Monthly Maligai Basket",
+    "subtitle": "Every essential Tamil Nadu families reorder on the 1st of the month — filter coffee, ponni rice, gingelly oil, soaps, laundry liquid, dishwash, and toothpaste.",
     "productSlugs": [
       "south-indian-filter-coffee-chicory-edit",
+      "aged-ponni-parboiled-rice-monthly-bag",
       "wood-pressed-gingelly-sesame-oil-staple",
       "front-load-liquid-laundry-detergent-edit",
+      "lemon-plant-based-dishwash-liquid-refill",
       "cold-processed-herbal-sandalwood-bath-bars",
       "ayurvedic-clove-herbal-toothpaste-edit"
     ]
   },
   {
-    "id": "tamil-nadu-morning-ritual",
-    "issueTag": "COLLECTION 02",
+    "id": "heritage-oils-pantry",
+    "issueTag": "BUNDLE 02 · KITCHEN",
+    "title": "Cold-Pressed Oils & Staple Grains",
+    "subtitle": "Unrefined marachekku gingelly oil, virgin coconut oil, and aged Cauvery-style Ponni rice for authentic South Indian cooking.",
+    "productSlugs": [
+      "wood-pressed-gingelly-sesame-oil-staple",
+      "cold-pressed-virgin-coconut-oil-edit",
+      "aged-ponni-parboiled-rice-monthly-bag"
+    ]
+  },
+  {
+    "id": "morning-brews-showdown",
+    "issueTag": "BUNDLE 03 · BEVERAGES",
     "title": "Filter Coffee vs. Assam Chai",
-    "subtitle": "A side-by-side editorial breakdown for households stocking both sides of the morning and 4:30 PM beverage shelf.",
+    "subtitle": "Side-by-side comparison for households stocking both the morning brass davara and the 4:30 PM cardamom tea break.",
     "productSlugs": [
       "south-indian-filter-coffee-chicory-edit",
       "strong-assam-ctc-cardamom-morning-tea"
