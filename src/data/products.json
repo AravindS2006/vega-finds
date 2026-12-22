@@ -1,5 +1,52 @@
 [
   {
+    "slug": "garnier-color-naturals-shade-natural",
+    "issueTag": "AUTO EDIT · DAILY ESSENTIALS",
+    "category": "pantry",
+    "categoryLabel": "Daily Essentials",
+    "title": "Garnier Color Naturals Shade Natural",
+    "subtitle": "Thoughtfully selected everyday essential built for authentic Tamil Nadu kitchens and monthly maligai orders.",
+    "valueTier": "Monthly Staple Pick",
+    "packContext": "Monthly Household Staple",
+    "image": "images/hero-pantry.jpg",
+    "ogImage": "og/hero-pantry.jpg",
+    "affiliateUrl": "https://www.amazon.in/Garnier-Color-Naturals-Shade-Natural/dp/B006QHBC76?crid=DB50DCOWD8OW&dib=eyJ2IjoiMSJ9.Z96QXc_MIPpQWppfHD8YXTM_lEODvF-M3ABcO_ZahhH6np59FAI2fs6aiwSr02nya01_SWCUsjwa1cG4-4cUy83ZcBB4l9BtOc-XI5xa4Ma30VBFIuziI36L5vZ7ag6m3PliqFKTI88EVFf255DqotuIrxYZ5IUuNi-UxBl2_LCbVkTMM0njvcUCo7GB5caV8SrselgaHB9Q_k2uBeMOFDUVr0cy2QZxnv3LaFkBYlbotVH6jqpGYw5qxqbJHWuJOhpUYh5ylBe4Qa1wYSW2GqBgKjfeUzVCDM2XUzEFG08.Qv5P7FrrrDjns4w3snoJUWfrlry4HEMdbLuIeOBkJdc&dib_tag=se&keywords=garnier%2Bcolor%2Bnaturals%2Bhair%2Bcolor&qid=1797950605&sprefix=%2Caps%2C316&sr=8-1&th=1&linkCode=ll2&tag=vegafinds-21&linkId=7c27c0ecd1c0d14547fa146f1059a274&ref_=as_li_ss_tl",
+    "asin": "B006QHBC76",
+    "livePriceDisplay": null,
+    "priceUpdatedAt": null,
+    "officialRatingUrl": null,
+    "regionFocus": "Tamil Nadu, India",
+    "editorialStory": "The best household purchases are the quiet ones you trust every day without second-guessing. Garnier Color Naturals Shade Natural earned a spot on Vega Finds for its practical fit, consistent kitchen utility, and effortless convenience when ordered alongside your regular Amazon.in monthly staples.",
+    "whyItMadeTheEdit": "High everyday utility, clean storage format, and dependable household repeatability.",
+    "highlights": [
+      "Practical everyday fit for Tamil Nadu home kitchens and routines",
+      "Convenient pack sizing (Monthly Household Staple) for tidy shelf storage",
+      "Directly linked to Amazon.in for live price and stock accuracy"
+    ],
+    "bestFor": "Home cooks and families streamlining their monthly departmental store checklist.",
+    "skipIf": "You already keep a specialized artisan alternative stocked regularly.",
+    "specNotes": {
+      "build": "Confirm exact net weight, ingredients, and packaging type directly on the Amazon.in listing.",
+      "ritual": "Store tightly sealed in a cool, dry cupboard away from direct stove heat.",
+      "verdict": "A reliable, well-rounded pick worthy of your recurring household basket."
+    },
+    "craftScores": [
+      {
+        "label": "Daily Utility",
+        "score": 91
+      },
+      {
+        "label": "Kitchen Fit",
+        "score": 92
+      },
+      {
+        "label": "Restock Value",
+        "score": 89
+      }
+    ],
+    "featured": false
+  },
+  {
     "slug": "south-indian-filter-coffee-chicory-edit",
     "issueTag": "01 · BREWS",
     "category": "brews",
@@ -9,7 +56,11 @@
     "valueTier": "Monthly Staple",
     "packContext": "500g Fresh-Seal Pack",
     "restockCycle": "Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/filter-coffee.jpg",
     "ogImage": "og/filter-coffee.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=south+indian+filter+coffee+powder+80+20+chicory&tag=vegafinds-21",
@@ -29,9 +80,18 @@
       "verdict": "The most reliable monthly coffee restock for South Indian kitchens."
     },
     "craftScores": [
-      { "label": "Aroma & Body", "score": 94 },
-      { "label": "Daily Value", "score": 91 },
-      { "label": "Humidity Seal", "score": 88 }
+      {
+        "label": "Aroma & Body",
+        "score": 94
+      },
+      {
+        "label": "Daily Value",
+        "score": 91
+      },
+      {
+        "label": "Humidity Seal",
+        "score": 88
+      }
     ],
     "featured": true
   },
@@ -45,7 +105,11 @@
     "valueTier": "Daily Ritual",
     "packContext": "500g Airtight Pack",
     "restockCycle": "Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/assam-tea.jpg",
     "ogImage": "og/assam-tea.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=assam+ctc+tea+powder+strong+cardamom+500g&tag=vegafinds-21",
@@ -65,9 +129,18 @@
       "verdict": "Unbeatable evening warmth beside our 80:20 filter coffee pick."
     },
     "craftScores": [
-      { "label": "Color & Strength", "score": 93 },
-      { "label": "Cup Yield", "score": 92 },
-      { "label": "Spice Pairing", "score": 90 }
+      {
+        "label": "Color & Strength",
+        "score": 93
+      },
+      {
+        "label": "Cup Yield",
+        "score": 92
+      },
+      {
+        "label": "Spice Pairing",
+        "score": 90
+      }
     ],
     "featured": false
   },
@@ -81,7 +154,11 @@
     "valueTier": "Family Pack",
     "packContext": "Pack of 4 Bars (125g each)",
     "restockCycle": "Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/herbal-soaps.jpg",
     "ogImage": "og/herbal-soaps.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=natural+sandalwood+vetiver+bath+soap+pack+of+4&tag=vegafinds-21",
@@ -101,9 +178,18 @@
       "verdict": "A simple, skin-respecting upgrade for every bathroom shelf."
     },
     "craftScores": [
-      { "label": "Skin Gentleness", "score": 92 },
-      { "label": "Bar Longevity", "score": 89 },
-      { "label": "Family Value", "score": 87 }
+      {
+        "label": "Skin Gentleness",
+        "score": 92
+      },
+      {
+        "label": "Bar Longevity",
+        "score": 89
+      },
+      {
+        "label": "Family Value",
+        "score": 87
+      }
     ],
     "featured": false
   },
@@ -117,7 +203,10 @@
     "valueTier": "Bulk Refill",
     "packContext": "2L Refill Pouch / Bottle",
     "restockCycle": "Monthly",
-    "householdSizes": ["family4", "joint"],
+    "householdSizes": [
+      "family4",
+      "joint"
+    ],
     "image": "images/laundry-detergent.jpg",
     "ogImage": "og/laundry-detergent.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=front+load+liquid+laundry+detergent+2l+refill&tag=vegafinds-21",
@@ -137,9 +226,18 @@
       "verdict": "Once switched to liquid care, chalky powders feel outdated."
     },
     "craftScores": [
-      { "label": "Stain Removal", "score": 91 },
-      { "label": "Fabric Care", "score": 93 },
-      { "label": "Water Efficiency", "score": 95 }
+      {
+        "label": "Stain Removal",
+        "score": 91
+      },
+      {
+        "label": "Fabric Care",
+        "score": 93
+      },
+      {
+        "label": "Water Efficiency",
+        "score": 95
+      }
     ],
     "featured": false
   },
@@ -153,7 +251,11 @@
     "valueTier": "Kitchen Value",
     "packContext": "1L / 1.8L Refill Pack",
     "restockCycle": "Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/dishwash-home.jpg",
     "ogImage": "og/dishwash-home.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=lemon+dishwash+liquid+refill+pack+1l&tag=vegafinds-21",
@@ -173,9 +275,18 @@
       "verdict": "Cleaner sinks, happier hands, and lasts all month long."
     },
     "craftScores": [
-      { "label": "Grease Cutting", "score": 94 },
-      { "label": "Hand Comfort", "score": 89 },
-      { "label": "Refill Value", "score": 92 }
+      {
+        "label": "Grease Cutting",
+        "score": 94
+      },
+      {
+        "label": "Hand Comfort",
+        "score": 89
+      },
+      {
+        "label": "Refill Value",
+        "score": 92
+      }
     ],
     "featured": false
   },
@@ -189,7 +300,11 @@
     "valueTier": "Family Twin Pack",
     "packContext": "Twin Pack (2 × 200g)",
     "restockCycle": "Bi-Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/oral-care.jpg",
     "ogImage": "og/oral-care.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=herbal+clove+ayurvedic+toothpaste+family+pack&tag=vegafinds-21",
@@ -209,9 +324,18 @@
       "verdict": "Dependable, approachable everyday care for every generation."
     },
     "craftScores": [
-      { "label": "Ingredient Calm", "score": 90 },
-      { "label": "Freshness", "score": 89 },
-      { "label": "Family Value", "score": 93 }
+      {
+        "label": "Ingredient Calm",
+        "score": 90
+      },
+      {
+        "label": "Freshness",
+        "score": 89
+      },
+      {
+        "label": "Family Value",
+        "score": 93
+      }
     ],
     "featured": false
   },
@@ -225,7 +349,11 @@
     "valueTier": "Heritage Staple",
     "packContext": "1L Glass Bottle / Tin",
     "restockCycle": "Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/gingelly-oil.jpg",
     "ogImage": "og/gingelly-oil.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=wood+pressed+cold+pressed+gingelly+sesame+oil+tamil+nadu&tag=vegafinds-21",
@@ -245,9 +373,18 @@
       "verdict": "The highest-impact flavor upgrade on your monthly pantry list."
     },
     "craftScores": [
-      { "label": "Purity & Aroma", "score": 96 },
-      { "label": "Culinary Depth", "score": 95 },
-      { "label": "Shelf Stability", "score": 88 }
+      {
+        "label": "Purity & Aroma",
+        "score": 96
+      },
+      {
+        "label": "Culinary Depth",
+        "score": 95
+      },
+      {
+        "label": "Shelf Stability",
+        "score": 88
+      }
     ],
     "featured": false
   },
@@ -261,7 +398,11 @@
     "valueTier": "Multi-Use Pick",
     "packContext": "500ml / 1L Wide-Mouth Jar",
     "restockCycle": "Bi-Monthly",
-    "householdSizes": ["couple", "family4", "joint"],
+    "householdSizes": [
+      "couple",
+      "family4",
+      "joint"
+    ],
     "image": "images/coconut-oil.jpg",
     "ogImage": "og/coconut-oil.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=cold+pressed+virgin+coconut+oil+glass+jar+1l&tag=vegafinds-21",
@@ -281,9 +422,18 @@
       "verdict": "Pure everyday versatility that pays for itself in one bottle."
     },
     "craftScores": [
-      { "label": "Clarity & Purity", "score": 95 },
-      { "label": "Multi-Use Utility", "score": 96 },
-      { "label": "Packaging", "score": 89 }
+      {
+        "label": "Clarity & Purity",
+        "score": 95
+      },
+      {
+        "label": "Multi-Use Utility",
+        "score": 96
+      },
+      {
+        "label": "Packaging",
+        "score": 89
+      }
     ],
     "featured": false
   },
@@ -297,7 +447,10 @@
     "valueTier": "Core Grain Bag",
     "packContext": "5kg / 10kg Family Bag",
     "restockCycle": "Monthly",
-    "householdSizes": ["family4", "joint"],
+    "householdSizes": [
+      "family4",
+      "joint"
+    ],
     "image": "images/ponni-rice.jpg",
     "ogImage": "og/ponni-rice.jpg",
     "affiliateUrl": "https://www.amazon.in/s?k=aged+ponni+boiled+rice+5kg+tamil+nadu&tag=vegafinds-21",
@@ -317,9 +470,18 @@
       "verdict": "The true backbone of every monthly Tamil Nadu maligai order."
     },
     "craftScores": [
-      { "label": "Grain Consistency", "score": 93 },
-      { "label": "Taste & Softness", "score": 94 },
-      { "label": "Delivery Convenience", "score": 96 }
+      {
+        "label": "Grain Consistency",
+        "score": 93
+      },
+      {
+        "label": "Taste & Softness",
+        "score": 94
+      },
+      {
+        "label": "Delivery Convenience",
+        "score": 96
+      }
     ],
     "featured": false
   }
