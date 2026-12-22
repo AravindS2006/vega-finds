@@ -1,0 +1,25 @@
+[
+  {
+    "id": "monthly-maligai-edit",
+    "issueTag": "COLLECTION 01",
+    "title": "The Monthly Maligai Basket",
+    "subtitle": "Five thoughtfully vetted household staples that replace impulse supermarket aisles with calm, dependable quality.",
+    "productSlugs": [
+      "south-indian-filter-coffee-chicory-edit",
+      "wood-pressed-gingelly-sesame-oil-staple",
+      "front-load-liquid-laundry-detergent-edit",
+      "cold-processed-herbal-sandalwood-bath-bars",
+      "ayurvedic-clove-herbal-toothpaste-edit"
+    ]
+  },
+  {
+    "id": "tamil-nadu-morning-ritual",
+    "issueTag": "COLLECTION 02",
+    "title": "Filter Coffee vs. Assam Chai",
+    "subtitle": "A side-by-side editorial breakdown for households stocking both sides of the morning and 4:30 PM beverage shelf.",
+    "productSlugs": [
+      "south-indian-filter-coffee-chicory-edit",
+      "strong-assam-ctc-cardamom-morning-tea"
+    ]
+  }
+]
