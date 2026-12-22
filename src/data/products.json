@@ -1,48 +1,39 @@
 [
   {
     "slug": "garnier-color-naturals-shade-natural",
-    "issueTag": "AUTO EDIT · DAILY ESSENTIALS",
-    "category": "pantry",
-    "categoryLabel": "Daily Essentials",
+    "issueTag": "PERSONAL CARE · HAIR",
+    "category": "bath",
+    "categoryLabel": "Personal & Bath Care",
     "title": "Garnier Color Naturals Shade Natural",
-    "subtitle": "Thoughtfully selected everyday essential built for authentic Tamil Nadu kitchens and monthly maligai orders.",
-    "valueTier": "Monthly Staple Pick",
-    "packContext": "Monthly Household Staple",
-    "image": "images/hero-pantry.jpg",
-    "ogImage": "og/hero-pantry.jpg",
-    "affiliateUrl": "https://www.amazon.in/Garnier-Color-Naturals-Shade-Natural/dp/B006QHBC76?crid=DB50DCOWD8OW&dib=eyJ2IjoiMSJ9.Z96QXc_MIPpQWppfHD8YXTM_lEODvF-M3ABcO_ZahhH6np59FAI2fs6aiwSr02nya01_SWCUsjwa1cG4-4cUy83ZcBB4l9BtOc-XI5xa4Ma30VBFIuziI36L5vZ7ag6m3PliqFKTI88EVFf255DqotuIrxYZ5IUuNi-UxBl2_LCbVkTMM0njvcUCo7GB5caV8SrselgaHB9Q_k2uBeMOFDUVr0cy2QZxnv3LaFkBYlbotVH6jqpGYw5qxqbJHWuJOhpUYh5ylBe4Qa1wYSW2GqBgKjfeUzVCDM2XUzEFG08.Qv5P7FrrrDjns4w3snoJUWfrlry4HEMdbLuIeOBkJdc&dib_tag=se&keywords=garnier%2Bcolor%2Bnaturals%2Bhair%2Bcolor&qid=1797950605&sprefix=%2Caps%2C316&sr=8-1&th=1&linkCode=ll2&tag=vegafinds-21&linkId=7c27c0ecd1c0d14547fa146f1059a274&ref_=as_li_ss_tl",
+    "subtitle": "Everyday at-home creme hair color referral. Tap through to check shade availability, live price, and customer reviews on Amazon.in.",
+    "valueTier": "At-Home Care Pick",
+    "packContext": "Check shade & pack on Amazon.in",
+    "image": "images/herbal-soaps.jpg",
+    "ogImage": "og/herbal-soaps.jpg",
+    "affiliateUrl": "https://www.amazon.in/dp/B006QHBC76?tag=vegafinds-21&th=1&linkCode=ll2&linkId=7c27c0ecd1c0d14547fa146f1059a274&ref_=as_li_ss_tl",
     "asin": "B006QHBC76",
     "livePriceDisplay": null,
     "priceUpdatedAt": null,
     "officialRatingUrl": null,
     "regionFocus": "Tamil Nadu, India",
-    "editorialStory": "The best household purchases are the quiet ones you trust every day without second-guessing. Garnier Color Naturals Shade Natural earned a spot on Vega Finds for its practical fit, consistent kitchen utility, and effortless convenience when ordered alongside your regular Amazon.in monthly staples.",
-    "whyItMadeTheEdit": "High everyday utility, clean storage format, and dependable household repeatability.",
+    "editorialStory": "Shared directly via Vega Finds for convenient doorstep delivery across Tamil Nadu. Always review shade swatches, full ingredient details, and patch-test instructions on the official Amazon.in product page before use.",
+    "whyItMadeTheEdit": "Direct, uncloaked link to the official Amazon.in listing so you can confirm live pricing, shade options, and verified buyer feedback.",
     "highlights": [
-      "Practical everyday fit for Tamil Nadu home kitchens and routines",
-      "Convenient pack sizing (Monthly Household Staple) for tidy shelf storage",
-      "Directly linked to Amazon.in for live price and stock accuracy"
+      "Direct Amazon.in link to verify exact shade & pack size",
+      "Check live price, offers & delivery date for your pincode",
+      "Always follow the allergy alert / patch-test instructions on pack"
     ],
-    "bestFor": "Home cooks and families streamlining their monthly departmental store checklist.",
-    "skipIf": "You already keep a specialized artisan alternative stocked regularly.",
+    "bestFor": "Shoppers ordering trusted at-home hair color directly on Amazon.in.",
+    "skipIf": "You prefer in-salon coloring or a specific shade not stocked in this listing.",
     "specNotes": {
-      "build": "Confirm exact net weight, ingredients, and packaging type directly on the Amazon.in listing.",
-      "ritual": "Store tightly sealed in a cool, dry cupboard away from direct stove heat.",
-      "verdict": "A reliable, well-rounded pick worthy of your recurring household basket."
+      "build": "Confirm exact shade code, net volume, and contents directly on Amazon.in.",
+      "ritual": "Follow the manufacturer's 48-hour skin allergy test instructions before application.",
+      "verdict": "Tap Check Latest Price on Amazon.in to see current shade stock and offers."
     },
     "craftScores": [
-      {
-        "label": "Daily Utility",
-        "score": 91
-      },
-      {
-        "label": "Kitchen Fit",
-        "score": 92
-      },
-      {
-        "label": "Restock Value",
-        "score": 89
-      }
+      { "label": "Link Transparency", "score": 100 },
+      { "label": "Stock Verification", "score": 92 },
+      { "label": "Doorstep Convenience", "score": 95 }
     ],
     "featured": false
   },
