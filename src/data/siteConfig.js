@@ -15,6 +15,8 @@ export const siteConfig = {
     '#ad #AffiliateLink · As an Amazon Associate I earn from qualifying purchases.',
   // Public URL (updated automatically on GitHub Pages deploy or when you connect a custom domain)
   siteUrl: 'https://aravinds2006.github.io/vega-finds',
+  // Optional: Official Amazon PA-API 5.0 Cloudflare Worker URL (unlocks after 3 qualifying sales)
+  paApiEndpoint: '',
   whatsappChannelUrl: 'https://whatsapp.com/channel/',
   instagramHandle: '@vegafinds.in',
   contactEmail: 'hello@vegafinds.in',

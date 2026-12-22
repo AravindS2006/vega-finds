@@ -49,4 +49,14 @@ assert.ok(fs.existsSync(path.resolve('dist/404.html')), 'Missing dist/404.html')
 assert.ok(fs.existsSync(path.resolve('dist/manifest.webmanifest')), 'Missing PWA manifest');
 assert.ok(fs.existsSync(path.resolve('dist/sw.js')), 'Missing PWA service worker');
 
-console.log(`ALL COMPLIANCE, OG & PWA CHECKS PASSED (${products.length} products verified).`);
+// 4. Verify zero-manual-typing auto-writer engine
+const { autoGenerateProductFromLink } = await import('../src/utils/autoProductWriter.js');
+const auto = await autoGenerateProductFromLink('https://www.amazon.in/Cothas-Speciality-Blend-Filter-Coffee-500g/dp/B0EXAMPLE1?tag=vegafinds-21');
+assert.equal(auto.validation.status, 'verified');
+assert.equal(auto.product.category, 'brews');
+assert.equal(auto.product.asin, 'B0EXAMPLE1');
+assert.ok(auto.product.title.includes('Cothas'), `Expected auto-parsed title, got: ${auto.product.title}`);
+assert.ok(auto.product.editorialStory.length > 60, 'Expected auto-written editorial story');
+assert.equal(auto.product.highlights.length, 3, 'Expected 3 auto-written highlights');
+
+console.log(`ALL COMPLIANCE, OG, PWA & AUTO-WRITER CHECKS PASSED (${products.length} products verified).`);

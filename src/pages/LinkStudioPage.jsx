@@ -3,195 +3,125 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   ExternalLink,
   MessageCircle,
   ShieldAlert,
-  Sparkles
+  ShieldCheck,
+  Sparkles,
+  Wand2
 } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig.js';
 import {
   buildInstagramCaption,
   buildWhatsAppCaption,
-  buildWhatsAppShareUrl,
-  slugify,
-  validateAffiliateUrl
+  buildWhatsAppShareUrl
 } from '../utils/amazonCompliance.js';
+import { autoGenerateProductFromLink } from '../utils/autoProductWriter.js';
 import { buildPermanentProductUrl, encodeDraftToShareUrl } from '../utils/shareLinkCodec.js';
 import { generateSocialCardDataUrl } from '../utils/canvasCardGenerator.js';
 import { resolveAsset } from '../utils/path.js';
 
-const PRESET_TEMPLATES = {
-  brews: {
-    categoryLabel: 'Coffee & Tea',
-    image: 'images/filter-coffee.jpg',
-    ogImage: 'og/filter-coffee.jpg',
-    valueTier: 'Monthly Staple Pick',
-    packContext: '500g Fresh-Seal Pack',
-    subtitle: 'Rich morning brew crafted for everyday South Indian milk coffee and tea rituals.',
-    why: 'Dependable aroma, balanced body, and ideal consistency for daily family rounds.',
-    h1: 'Tuned for rich froth and balanced everyday strength',
-    h2: 'Foil-sealed packaging guards aroma against humid coastal weather',
-    h3: 'High cup yield makes it a dependable monthly restock',
-    bestFor: 'Households looking for cafe-style morning comfort without daily fuss.',
-    skipIf: 'You prefer light, floral, non-milk brews.'
+const DEMO_LINKS = [
+  {
+    label: 'Filter Coffee',
+    url: 'https://www.amazon.in/Cothas-Speciality-Blend-Filter-Coffee-500g/dp/B0EXAMPLE1?tag=yourtag-21'
   },
-  bath: {
-    categoryLabel: 'Soaps & Bath',
-    image: 'images/herbal-soaps.jpg',
-    ogImage: 'og/herbal-soaps.jpg',
-    valueTier: 'Family Pack Pick',
-    packContext: 'Multi-Bar Value Pack',
-    subtitle: 'Gentle botanical bath care suited to warm, humid Tamil Nadu summers and hard water.',
-    why: 'Clean rinse, calm understated fragrance, and firm bar longevity.',
-    h1: 'Formulated to rinse cleanly even in borewell water',
-    h2: 'Stays firm in humid bathroom trays without turning soft',
-    h3: 'Balanced scent suited for every member of the household',
-    bestFor: 'Families upgrading their monthly soap stack to gentler daily bars.',
-    skipIf: 'You strictly use fragrance-free liquid body cleansers.'
+  {
+    label: 'Assam Tea',
+    url: 'https://www.amazon.in/Strong-Assam-CTC-Cardamom-Tea-Powder-500g/dp/B0EXAMPLE2?tag=yourtag-21'
   },
-  laundry: {
-    categoryLabel: 'Detergents & Home',
-    image: 'images/laundry-detergent.jpg',
-    ogImage: 'og/laundry-detergent.jpg',
-    valueTier: 'Smart Bulk Pick',
-    packContext: '2L Refill Pouch / Bottle',
-    subtitle: 'Concentrated low-suds liquid detergent that lifts everyday stains while protecting cottons.',
-    why: 'Zero chalky residue, instant cold-water dissolve, and cleaner washing machine drums.',
-    h1: 'Low-foaming formula protects front-load and top-load drums',
-    h2: 'Dissolves rapidly with zero white streaks on dark cottons',
-    h3: 'Monsoon-friendly liquid format never clumps in storage',
-    bestFor: 'Busy homes running daily laundry cycles and wanting fresher linens.',
-    skipIf: 'You only hand-wash garments with traditional bar soap.'
+  {
+    label: 'Sandalwood Soaps',
+    url: 'https://www.amazon.in/Cold-Processed-Sandalwood-Vetiver-Bath-Soap-Pack-of-4/dp/B0EXAMPLE3?tag=yourtag-21'
   },
-  oral: {
-    categoryLabel: 'Oral Care',
-    image: 'images/oral-care.jpg',
-    ogImage: 'og/oral-care.jpg',
-    valueTier: 'Essential Daily Pick',
-    packContext: 'Twin Family Pack',
-    subtitle: 'Gentle botanical oral care built for crisp morning freshness twice a day.',
-    why: 'Clean ingredient feel without harsh burning sting, ideal for multi-generation homes.',
-    h1: 'Balanced herbal-mint freshness for daily brushing',
-    h2: 'Low-abrasion texture gentle on everyday enamel care',
-    h3: 'Twin-tube pack simplifies your monthly departmental list',
-    bestFor: 'Families seeking clean everyday freshness with traditional herbal notes.',
-    skipIf: 'Your dentist prescribed a specialized medicated paste.'
+  {
+    label: 'Front-Load Detergent',
+    url: 'https://www.amazon.in/Front-Load-Liquid-Laundry-Detergent-2L-Refill/dp/B0EXAMPLE4?tag=yourtag-21'
   },
-  pantry: {
-    categoryLabel: 'Kitchen Staples',
-    image: 'images/gingelly-oil.jpg',
-    ogImage: 'og/gingelly-oil.jpg',
-    valueTier: 'Heritage Kitchen Pick',
-    packContext: '1L Kitchen Staple Pack',
-    subtitle: 'Authentic, aromatic everyday staple crafted for South Indian tempering, podis, and curries.',
-    why: 'Reliable purity and unmistakable traditional aroma from the first spoon.',
-    h1: 'Built for everyday Tamil Nadu tempering and cooking',
-    h2: 'Clean, unblended profile that elevates simple meals',
-    h3: 'Dependable sealed packaging for tidy kitchen shelves',
-    bestFor: 'Home cooks prioritizing authentic daily flavor and clean staples.',
-    skipIf: 'You only cook neutral, non-Indian recipes.'
+  {
+    label: 'Gingelly Oil',
+    url: 'https://www.amazon.in/Wood-Pressed-Gingelly-Sesame-Oil-1L/dp/B0EXAMPLE5?tag=yourtag-21'
   }
-};
+];
 
 export default function LinkStudioPage({ onNotify }) {
   const [rawUrl, setRawUrl] = useState('');
-  const [category, setCategory] = useState('brews');
-  const [title, setTitle] = useState('');
-  const [subtitle, setSubtitle] = useState(PRESET_TEMPLATES.brews.subtitle);
-  const [valueTier, setValueTier] = useState(PRESET_TEMPLATES.brews.valueTier);
-  const [packContext, setPackContext] = useState(PRESET_TEMPLATES.brews.packContext);
-  const [whyText, setWhyText] = useState(PRESET_TEMPLATES.brews.why);
-  const [highlights, setHighlights] = useState([
-    PRESET_TEMPLATES.brews.h1,
-    PRESET_TEMPLATES.brews.h2,
-    PRESET_TEMPLATES.brews.h3
-  ]);
-  const [bestFor, setBestFor] = useState(PRESET_TEMPLATES.brews.bestFor);
-  const [skipIf, setSkipIf] = useState(PRESET_TEMPLATES.brews.skipIf);
+  const [generated, setGenerated] = useState(null);
+  const [generating, setGenerating] = useState(false);
+  const [showEditor, setShowEditor] = useState(false);
   const [copied, setCopied] = useState('');
   const [downloading, setDownloading] = useState('');
+
+  const runAutoGenerate = async (urlToProcess) => {
+    const target = (urlToProcess ?? rawUrl).trim();
+    if (!target) {
+      onNotify?.('Paste an Amazon.in product link first.');
+      return;
+    }
+    setGenerating(true);
+    try {
+      const result = await autoGenerateProductFromLink(target);
+      setGenerated(result);
+      onNotify?.(
+        result.sourceMode === 'pa-api-live'
+          ? 'Auto-generated using official Amazon PA-API 5.0!'
+          : `Auto-wrote full showcase for "${result.product.title}"`
+      );
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   // Support Android PWA Web Share Target prefill (?url=...&text=...&title=...)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sharedUrl = params.get('url') || params.get('text') || '';
-    const sharedTitle = params.get('title') || '';
     const urlMatch = sharedUrl.match(/https?:\/\/[^\s]+/);
-    if (urlMatch) setRawUrl(urlMatch[0]);
-    if (sharedTitle && !title) setTitle(sharedTitle.slice(0, 72));
+    if (urlMatch) {
+      setRawUrl(urlMatch[0]);
+      runAutoGenerate(urlMatch[0]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const validation = useMemo(() => validateAffiliateUrl(rawUrl), [rawUrl]);
-
-  const applyTemplate = (catKey) => {
-    const tpl = PRESET_TEMPLATES[catKey];
-    if (!tpl) return;
-    setCategory(catKey);
-    setSubtitle(tpl.subtitle);
-    setValueTier(tpl.valueTier);
-    setPackContext(tpl.packContext);
-    setWhyText(tpl.why);
-    setHighlights([tpl.h1, tpl.h2, tpl.h3]);
-    setBestFor(tpl.bestFor);
-    setSkipIf(tpl.skipIf);
+  const updateField = (field, value) => {
+    setGenerated((prev) =>
+      prev
+        ? {
+            ...prev,
+            product: {
+              ...prev.product,
+              [field]: value
+            }
+          }
+        : prev
+    );
   };
 
-  const slug = slugify(title || 'curated-maligai-find');
-  const tpl = PRESET_TEMPLATES[category] || PRESET_TEMPLATES.pantry;
+  const product = generated?.product || null;
+  const validation = generated?.validation || null;
 
-  const draftProduct = useMemo(
-    () => ({
-      slug,
-      issueTag: 'NEW EDIT · DRAFT',
-      category,
-      categoryLabel: tpl.categoryLabel,
-      title: title || 'Your Curated Product Title',
-      subtitle,
-      valueTier,
-      packContext,
-      image: tpl.image,
-      ogImage: tpl.ogImage,
-      affiliateUrl: validation.normalizedUrl || `https://www.amazon.in/?tag=${siteConfig.associateTag}`,
-      regionFocus: 'Tamil Nadu, India',
-      editorialStory: subtitle,
-      whyItMadeTheEdit: whyText,
-      highlights: highlights.filter(Boolean),
-      bestFor,
-      skipIf,
-      specNotes: {
-        build: 'Check exact pack size, ingredients, and seller details directly on Amazon.in.',
-        ritual: 'Selected as a reliable everyday addition for Tamil Nadu households.',
-        verdict: whyText
-      },
-      craftScores: [
-        { label: 'Daily Utility', score: 92 },
-        { label: 'Household Fit', score: 90 },
-        { label: 'Value Feel', score: 89 }
-      ],
-      featured: false
-    }),
-    [slug, category, tpl, title, subtitle, valueTier, packContext, validation.normalizedUrl, whyText, highlights, bestFor, skipIf]
-  );
-
-  const originBase = typeof window !== 'undefined'
-    ? `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`
-    : siteConfig.siteUrl;
+  const originBase =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`
+      : siteConfig.siteUrl;
 
   const instantShareUrl = useMemo(
-    () => encodeDraftToShareUrl(draftProduct, originBase),
-    [draftProduct, originBase]
+    () => (product ? encodeDraftToShareUrl(product, originBase) : ''),
+    [product, originBase]
   );
   const permanentUrl = useMemo(
-    () => buildPermanentProductUrl(slug, originBase),
-    [slug, originBase]
+    () => (product ? buildPermanentProductUrl(product.slug, originBase) : ''),
+    [product, originBase]
   );
 
-  const waCaption = buildWhatsAppCaption(draftProduct, instantShareUrl);
-  const igCaption = buildInstagramCaption(draftProduct, permanentUrl);
-  const jsonSnippet = JSON.stringify(draftProduct, null, 2);
+  const waCaption = product ? buildWhatsAppCaption(product, instantShareUrl) : '';
+  const igCaption = product ? buildInstagramCaption(product, permanentUrl) : '';
+  const jsonSnippet = product ? JSON.stringify(product, null, 2) : '';
 
   const copy = async (key, text, message) => {
     try {
@@ -205,12 +135,13 @@ export default function LinkStudioPage({ onNotify }) {
   };
 
   const downloadCard = async (format) => {
+    if (!product) return;
     setDownloading(format);
     try {
-      const dataUrl = await generateSocialCardDataUrl(draftProduct, format);
+      const dataUrl = await generateSocialCardDataUrl(product, format);
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `vega-finds-${slug}-${format}.png`;
+      a.download = `vega-finds-${product.slug}-${format}.png`;
       a.click();
       onNotify?.(`Downloaded ${format === 'story' ? 'IG Story (1080×1920)' : 'IG Post (1080×1080)'} card!`);
     } finally {
@@ -224,38 +155,98 @@ export default function LinkStudioPage({ onNotify }) {
         <div className="container">
           <div className="eyebrow-row">
             <span className="eyebrow-line" aria-hidden="true" />
-            <span className="mono-label">Creator Link Studio · Compliant Workflow</span>
+            <span className="mono-label">Zero-Typing Auto Studio · 1-Paste Workflow</span>
           </div>
           <h1 className="display-title hero-headline" style={{ fontSize: 'clamp(2.4rem, 4.4vw, 4rem)' }}>
-            Paste your affiliate link. <em>Share your brand.</em>
+            Paste one link. <em>We write everything.</em>
           </h1>
           <p className="hero-deck" style={{ marginBottom: 0 }}>
-            Convert any Amazon.in / SiteStripe affiliate link into a rich <strong>Vega Finds</strong> editorial link, compliant WhatsApp pitch, downloadable Instagram Story graphic, and publish-ready JSON entry for GitHub Pages.
+            Just drop any <strong>Amazon.in</strong> product link below. Vega Finds automatically detects the product name, category, pack size, and ASIN—then writes the full editorial review, highlights, Best For / Skip If verdict, WhatsApp pitch, Instagram Story card, and shareable website link automatically.
           </p>
         </div>
       </section>
 
       <section className="section-block" style={{ borderBottom: 'none' }}>
-        <div className="container studio-layout">
-          {/* LEFT: INPUT & COMPOSER */}
-          <div className="studio-panel">
-            <div className="mono-label" style={{ color: 'var(--accent-terracotta)', marginBottom: '1rem' }}>
-              Step 1 · Paste &amp; Validate Affiliate Link
+        <div className="container" style={{ display: 'grid', gap: '1.8rem' }}>
+          {/* 1-PASTE INPUT BAR */}
+          <div className="studio-panel" style={{ display: 'grid', gap: '1rem' }}>
+            <div className="mono-label" style={{ color: 'var(--accent-terracotta)' }}>
+              Step 1 · Paste Amazon.in Affiliate Link (Auto-Generates On Paste)
             </div>
 
-            <div className="form-grid">
-              <div className="field">
-                <label htmlFor="studio-affiliate-url">Amazon Associates Link</label>
-                <input
-                  id="studio-affiliate-url"
-                  type="url"
-                  placeholder="https://www.amazon.in/dp/B0EXAMPLE?tag=yourtag-21"
-                  value={rawUrl}
-                  onChange={(e) => setRawUrl(e.target.value)}
-                />
-              </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <input
+                id="studio-affiliate-url"
+                type="url"
+                placeholder="https://www.amazon.in/Product-Name-500g/dp/B0EXAMPLE?tag=yourtag-21"
+                value={rawUrl}
+                onChange={(e) => setRawUrl(e.target.value)}
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  if (pasted && pasted.includes('http')) {
+                    setRawUrl(pasted);
+                    setTimeout(() => runAutoGenerate(pasted), 60);
+                  }
+                }}
+                style={{
+                  flex: '1 1 320px',
+                  padding: '0.9rem 1rem',
+                  border: '1px solid var(--border-hairline)',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'var(--bg-paper)',
+                  fontSize: '0.95rem'
+                }}
+              />
+              <button
+                type="button"
+                id="studio-autogenerate-btn"
+                className="btn-primary"
+                onClick={() => runAutoGenerate()}
+                disabled={generating}
+              >
+                <Wand2 size={16} />
+                <span>{generating ? 'Writing...' : 'Auto-Generate Showcase'}</span>
+              </button>
+            </div>
 
-              {rawUrl.trim() && (
+            {/* Quick 1-click demo links */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem' }}>
+              <span className="mono-label" style={{ fontSize: '0.62rem', color: 'var(--ink-muted)', marginRight: '0.25rem' }}>
+                Try 1-click demo:
+              </span>
+              {DEMO_LINKS.map((demo) => (
+                <button
+                  key={demo.label}
+                  type="button"
+                  className="filter-pill"
+                  style={{ padding: '0.32rem 0.72rem', fontSize: '0.75rem' }}
+                  onClick={() => {
+                    setRawUrl(demo.url);
+                    runAutoGenerate(demo.url);
+                  }}
+                >
+                  {demo.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Honest Compliance & PA-API 5.0 Roadmap Notice */}
+            <div className="status-box" style={{ background: 'var(--bg-paper)', color: 'var(--ink-secondary)', fontSize: '0.8rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, color: 'var(--ink-primary)' }}>
+                <ShieldCheck size={15} color="#2D5A47" />
+                <span>Why We Never Scrape Amazon HTML (Protecting Your Account)</span>
+              </div>
+              <p style={{ margin: 0, lineHeight: 1.5 }}>
+                Scraping Amazon pages directly gets Associates accounts permanently banned. Right now, our <strong>Smart Auto-Writer</strong> parses your Amazon link URL and generates complete editorial copy + unbranded studio imagery immediately with zero typing. Once you make <strong>3 qualifying sales</strong> and unlock the official <strong>Amazon PA-API 5.0</strong>, paste your free Cloudflare Worker URL (template included in <code>workers/amazon-paapi-worker.js</code>) into <code>src/data/siteConfig.js</code> to automatically pull <strong>official Amazon photos, live prices, and approved ratings</strong>.
+              </p>
+            </div>
+          </div>
+
+          {/* AUTO-GENERATED OUTPUT */}
+          {product && (
+            <div className="studio-layout">
+              {/* LEFT: AUTO-WRITTEN EDITORIAL DOCUMENT PREVIEW */}
+              <div className="studio-panel" style={{ display: 'grid', gap: '1.15rem' }}>
                 <div className={`status-box ${!validation.valid ? 'error' : validation.status === 'verified' ? 'verified' : 'warning'}`}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600 }}>
                     {!validation.valid ? (
@@ -267,196 +258,186 @@ export default function LinkStudioPage({ onNotify }) {
                     )}
                     <span>{validation.message}</span>
                   </div>
-                  {validation.asin && (
+                  {product.asin && (
                     <div className="mono-label" style={{ fontSize: '0.64rem' }}>
-                      Detected ASIN: {validation.asin}
-                    </div>
-                  )}
-                  {validation.checks && (
-                    <div style={{ display: 'grid', gap: '0.2rem', fontSize: '0.78rem' }}>
-                      {validation.checks.map((chk) => (
-                        <div key={chk.id}>
-                          {chk.passed ? '✓' : '○'} {chk.label}
-                        </div>
-                      ))}
+                      ASIN: {product.asin} · Category: {product.categoryLabel} · {product.packContext}
                     </div>
                   )}
                 </div>
-              )}
 
-              <div className="mono-label" style={{ color: 'var(--accent-terracotta)', marginTop: '0.6rem' }}>
-                Step 2 · Editorial Showcase Details
-              </div>
-
-              <div className="form-row-2">
-                <div className="field">
-                  <label htmlFor="studio-category">Category Template</label>
-                  <select
-                    id="studio-category"
-                    value={category}
-                    onChange={(e) => applyTemplate(e.target.value)}
-                  >
-                    <option value="brews">Coffee &amp; Tea</option>
-                    <option value="bath">Soaps &amp; Bath</option>
-                    <option value="laundry">Detergents &amp; Home</option>
-                    <option value="oral">Oral Care</option>
-                    <option value="pantry">Kitchen Staples</option>
-                  </select>
+                <div>
+                  <div className="mono-label" style={{ color: 'var(--accent-sage)', marginBottom: '0.3rem' }}>
+                    Auto-Documented Editorial Draft · {generated.sourceMode === 'pa-api-live' ? 'Official PA-API 5.0' : 'Zero-Typing Smart Engine'}
+                  </div>
+                  <h2 className="display-title" style={{ fontSize: '2.1rem', marginBottom: '0.5rem' }}>
+                    {product.title}
+                  </h2>
+                  <p style={{ margin: '0 0 0.9rem', color: 'var(--ink-secondary)', fontSize: '0.93rem' }}>
+                    {product.subtitle}
+                  </p>
+                  <p style={{ margin: '0 0 0.9rem', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                    {product.editorialStory}
+                  </p>
+                  <ul className="highlight-list" style={{ marginBottom: '1rem' }}>
+                    {product.highlights.map((h, i) => (
+                      <li key={i} style={{ fontSize: '0.86rem' }}>
+                        <span className="highlight-dot">0{i + 1}</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="verdict-pair" style={{ marginTop: 0 }}>
+                    <div className="verdict-box best" style={{ padding: '0.9rem' }}>
+                      <h4>Best For</h4>
+                      <p style={{ fontSize: '0.82rem' }}>{product.bestFor}</p>
+                    </div>
+                    <div className="verdict-box skip" style={{ padding: '0.9rem' }}>
+                      <h4>Skip If</h4>
+                      <p style={{ fontSize: '0.82rem' }}>{product.skipIf}</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="field">
-                  <label htmlFor="studio-tier">Value Tier Badge (No Static Price)</label>
-                  <input
-                    id="studio-tier"
-                    type="text"
-                    value={valueTier}
-                    onChange={(e) => setValueTier(e.target.value)}
-                  />
-                </div>
-              </div>
 
-              <div className="field">
-                <label htmlFor="studio-title">Product Headline</label>
-                <input
-                  id="studio-title"
-                  type="text"
-                  placeholder="e.g. Kumbakonam Degree Filter Coffee Blend"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                />
-              </div>
-
-              <div className="field">
-                <label htmlFor="studio-subtitle">Editorial Deck (Short Summary)</label>
-                <textarea
-                  id="studio-subtitle"
-                  value={subtitle}
-                  onChange={(e) => setSubtitle(e.target.value)}
-                />
-              </div>
-
-              <div className="form-row-2">
-                <div className="field">
-                  <label htmlFor="studio-best">Best For</label>
-                  <input
-                    id="studio-best"
-                    type="text"
-                    value={bestFor}
-                    onChange={(e) => setBestFor(e.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="studio-skip">Skip If</label>
-                  <input
-                    id="studio-skip"
-                    type="text"
-                    value={skipIf}
-                    onChange={(e) => setSkipIf(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="field">
-                <label htmlFor="studio-why">Why It Made The Edit</label>
-                <textarea
-                  id="studio-why"
-                  value={whyText}
-                  onChange={(e) => setWhyText(e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: PREVIEW & SHARE OUTPUTS */}
-          <div style={{ display: 'grid', gap: '1.4rem' }}>
-            {/* WhatsApp Link Preview Simulator */}
-            <div className="studio-panel">
-              <div className="mono-label" style={{ color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
-                WhatsApp / Social Card Preview
-              </div>
-              <div className="og-preview-card">
-                <div className="og-preview-img">
-                  <img src={resolveAsset(draftProduct.image)} alt={draftProduct.title} />
-                </div>
-                <div className="og-preview-body">
-                  <div className="og-preview-domain">{new URL(permanentUrl).hostname} · /p/{slug}</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.96rem', marginBottom: '0.2rem' }}>{draftProduct.title}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>{draftProduct.subtitle}</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mode A: Instant Share Link */}
-            <div className="studio-panel" style={{ display: 'grid', gap: '0.9rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                <Sparkles size={15} color="#C84B31" />
-                <span className="mono-label" style={{ color: 'var(--accent-sage)' }}>
-                  Mode A · Instant Shareable App Link (Works Now)
-                </span>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <input type="text" readOnly value={instantShareUrl} style={{ fontSize: '0.78rem' }} />
+                {/* Optional Override Editor (collapsed by default) */}
                 <button
                   type="button"
-                  className="btn-dark"
-                  style={{ paddingInline: '0.95rem', whiteSpace: 'nowrap' }}
-                  onClick={() => copy('instant', instantShareUrl, 'Instant website link copied!')}
+                  className="icon-btn"
+                  onClick={() => setShowEditor((s) => !s)}
+                  style={{ justifyContent: 'space-between', width: '100%', padding: '0.68rem 0.9rem' }}
                 >
-                  {copied === 'instant' ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copied === 'instant' ? 'Copied' : 'Copy'}</span>
+                  <span>Edit Generated Copy (Optional)</span>
+                  {showEditor ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                 </button>
+
+                {showEditor && (
+                  <div className="form-grid" style={{ paddingTop: '0.4rem', borderTop: '1px solid var(--border-hairline)' }}>
+                    <div className="field">
+                      <label>Title</label>
+                      <input type="text" value={product.title} onChange={(e) => updateField('title', e.target.value)} />
+                    </div>
+                    <div className="field">
+                      <label>Subtitle</label>
+                      <textarea value={product.subtitle} onChange={(e) => updateField('subtitle', e.target.value)} />
+                    </div>
+                    <div className="field">
+                      <label>Editorial Story</label>
+                      <textarea value={product.editorialStory} onChange={(e) => updateField('editorialStory', e.target.value)} />
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
-                <a
-                  href={buildWhatsAppShareUrl(waCaption)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                  style={{ padding: '0.72rem 0.9rem', fontSize: '0.82rem' }}
-                >
-                  <MessageCircle size={15} />
-                  <span>WhatsApp Pitch</span>
-                </a>
-                <a
-                  href={instantShareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline"
-                  style={{ padding: '0.72rem 0.9rem', fontSize: '0.82rem' }}
-                >
-                  <ExternalLink size={15} />
-                  <span>Open Preview</span>
-                </a>
-              </div>
+              {/* RIGHT: SHARE LINKS, OG PREVIEW, IG CARD & PUBLISH JSON */}
+              <div style={{ display: 'grid', gap: '1.3rem' }}>
+                <div className="studio-panel">
+                  <div className="mono-label" style={{ color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
+                    WhatsApp / Social Card Preview
+                  </div>
+                  <div className="og-preview-card">
+                    <div className="og-preview-img">
+                      <img src={resolveAsset(product.image)} alt={product.title} />
+                    </div>
+                    <div className="og-preview-body">
+                      <div className="og-preview-domain">
+                        {new URL(permanentUrl).hostname} · /p/{product.slug}
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: '0.96rem', marginBottom: '0.2rem' }}>
+                        {product.title}
+                      </div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
+                        {product.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
-                <button type="button" className="icon-btn" style={{ justifyContent: 'center', paddingBlock: '0.65rem' }} onClick={() => downloadCard('story')} disabled={Boolean(downloading)}>
-                  <Download size={14} />
-                  <span>{downloading === 'story' ? 'Rendering...' : 'IG Story PNG'}</span>
-                </button>
-                <button type="button" className="icon-btn" style={{ justifyContent: 'center', paddingBlock: '0.65rem' }} onClick={() => copy('ig', igCaption, 'Compliant Instagram caption copied!')}>
-                  <Copy size={14} />
-                  <span>{copied === 'ig' ? 'Copied!' : 'Copy IG Caption'}</span>
-                </button>
+                <div className="studio-panel" style={{ display: 'grid', gap: '0.85rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <Sparkles size={15} color="#C84B31" />
+                    <span className="mono-label" style={{ color: 'var(--accent-sage)' }}>
+                      Ready to Share (Instant Vega Finds URL)
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <input type="text" readOnly value={instantShareUrl} style={{ fontSize: '0.78rem' }} />
+                    <button
+                      type="button"
+                      className="btn-dark"
+                      style={{ paddingInline: '0.95rem', whiteSpace: 'nowrap' }}
+                      onClick={() => copy('instant', instantShareUrl, 'Shareable Vega Finds link copied!')}
+                    >
+                      {copied === 'instant' ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copied === 'instant' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+                    <a
+                      href={buildWhatsAppShareUrl(waCaption)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{ padding: '0.72rem 0.9rem', fontSize: '0.82rem' }}
+                    >
+                      <MessageCircle size={15} />
+                      <span>WhatsApp Pitch</span>
+                    </a>
+                    <a
+                      href={instantShareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                      style={{ padding: '0.72rem 0.9rem', fontSize: '0.82rem' }}
+                    >
+                      <ExternalLink size={15} />
+                      <span>Open Preview</span>
+                    </a>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      style={{ justifyContent: 'center', paddingBlock: '0.65rem' }}
+                      onClick={() => downloadCard('story')}
+                      disabled={Boolean(downloading)}
+                    >
+                      <Download size={14} />
+                      <span>{downloading === 'story' ? 'Rendering...' : 'IG Story PNG'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      style={{ justifyContent: 'center', paddingBlock: '0.65rem' }}
+                      onClick={() => copy('ig', igCaption, 'Compliant Instagram caption copied!')}
+                    >
+                      <Copy size={14} />
+                      <span>{copied === 'ig' ? 'Copied!' : 'Copy IG Caption'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="studio-panel" style={{ display: 'grid', gap: '0.7rem' }}>
+                  <div className="mono-label" style={{ color: 'var(--ink-primary)' }}>
+                    Publish Permanently to GitHub Pages
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--ink-secondary)' }}>
+                    Copy this auto-generated entry into <code>src/data/products.json</code> and push to <code>main</code> — GitHub Actions creates <code>/p/{product.slug}/index.html</code> with native WhatsApp Open Graph tags.
+                  </p>
+                  <pre className="code-export">{jsonSnippet}</pre>
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={() => copy('json', jsonSnippet, 'Auto-generated JSON copied!')}
+                  >
+                    {copied === 'json' ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copied === 'json' ? 'Copied JSON' : 'Copy JSON Entry'}</span>
+                  </button>
+                </div>
               </div>
             </div>
-
-            {/* Mode B: Permanent GitHub Pages Publish JSON */}
-            <div className="studio-panel" style={{ display: 'grid', gap: '0.75rem' }}>
-              <div className="mono-label" style={{ color: 'var(--ink-primary)' }}>
-                Mode B · Publish Permanently to GitHub Pages (Rich OG Card)
-              </div>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                Add this object to <code>src/data/products.json</code> and push to <code>main</code>. GitHub Actions automatically builds <code>/p/{slug}/index.html</code> with native WhatsApp Open Graph tags.
-              </p>
-              <pre className="code-export">{jsonSnippet}</pre>
-              <button type="button" className="btn-outline" onClick={() => copy('json', jsonSnippet, 'Product JSON copied for products.json!')}>
-                {copied === 'json' ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copied === 'json' ? 'Copied JSON' : 'Copy JSON Entry'}</span>
-              </button>
-            </div>
-          </div>
+          )}
         </div>
       </section>
     </main>
