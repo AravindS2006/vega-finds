@@ -29,7 +29,7 @@ export default function MobileBottomNav({ currentPath, savedCount, navigate, onO
         onClick={() => navigate('/studio')}
       >
         <Sparkles size={19} />
-        <span>Studio</span>
+        <span>Make Link</span>
       </button>
       <button
         type="button"

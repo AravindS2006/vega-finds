@@ -10,14 +10,16 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'images/*.jpg'],
+      // Self-destroying SW immediately unregisters any stale cached service worker
+      // so users always receive the latest live build without getting stuck on old versions.
+      selfDestroying: true,
+      includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        name: 'Vega Finds — Curated Tamil Nadu Essentials',
+        name: 'Vega Finds — Tamil Nadu Essentials & Link Tool',
         short_name: 'Vega Finds',
-        description: 'Editorial curation of Tamil Nadu departmental store staples, South Indian brews, daily care, and thoughtful home essentials.',
+        description: 'Curated Tamil Nadu daily essentials and instant Amazon.in affiliate referral links.',
         theme_color: '#1B4332',
-        background_color: '#FBF8F1',
+        background_color: '#FAF8F4',
         display: 'standalone',
         orientation: 'portrait-primary',
         start_url: base,
@@ -45,27 +47,6 @@ export default defineConfig({
             url: 'url'
           }
         }
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest,json}'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-css',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 }
-            }
-          }
-        ]
       }
     })
   ]

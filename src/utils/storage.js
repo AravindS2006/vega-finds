@@ -3,7 +3,6 @@ const CUSTOM_PRODUCTS_KEY = 'vega_finds_custom_products_v2';
 const DELETED_SLUGS_KEY = 'vega_finds_deleted_slugs_v2';
 const OVERRIDES_KEY = 'vega_finds_product_overrides_v2';
 const HOUSEHOLD_KEY = 'vega_finds_household_size_v1';
-const GH_TOKEN_KEY = 'vega_finds_github_pat_v1';
 const STUDIO_HISTORY_KEY = 'vega_finds_studio_history_v1';
 
 function readJson(key, fallback) {
@@ -65,23 +64,6 @@ export function getHouseholdSize() {
 
 export function setHouseholdSize(size) {
   writeJson(HOUSEHOLD_KEY, size);
-}
-
-export function getGitHubToken() {
-  try {
-    return localStorage.getItem(GH_TOKEN_KEY) || '';
-  } catch {
-    return '';
-  }
-}
-
-export function setGitHubToken(token) {
-  try {
-    if (token) localStorage.setItem(GH_TOKEN_KEY, token.trim());
-    else localStorage.removeItem(GH_TOKEN_KEY);
-  } catch {
-    // Ignore storage issues
-  }
 }
 
 export function getStudioHistory() {

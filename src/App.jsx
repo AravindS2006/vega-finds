@@ -28,8 +28,9 @@ import LegalPage from './pages/LegalPage.jsx';
 
 function readRoute() {
   const hash = window.location.hash;
-  if (hash && hash.startsWith('#/')) {
-    return hash.slice(1).split('?')[0] || '/';
+  if (hash && (hash.startsWith('#/') || hash.startsWith('#go'))) {
+    const cleaned = hash.slice(1).split('?')[0];
+    return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
   }
   return stripBasePath(window.location.pathname).replace(/\/+$/, '') || '/';
 }

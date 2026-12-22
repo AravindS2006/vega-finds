@@ -1,35 +1,48 @@
 import { siteConfig } from '../data/siteConfig.js';
-import { extractAsin, isAmazonHost, slugify } from './amazonCompliance.js';
-import { detectCategory, detectPackContext, extractProductNameFromUrl, inferValueTier } from './autoProductWriter.js';
+import {
+  extractAsin,
+  extractFirstUrl,
+  isAmazonHost,
+  isAmazonShortHost,
+  slugify
+} from './amazonCompliance.js';
+import {
+  detectCategory,
+  detectPackContext,
+  extractProductNameFromUrl,
+  inferValueTier
+} from './autoProductWriter.js';
 
 /**
- * Strips bloated Amazon tracking query params (ref, crid, sprefix, qid, dib, etc.)
+ * Strips bloated Amazon tracking params (ref, crid, sprefix, dib, etc.)
  * while ALWAYS preserving the Associate tracking tag (defaulting to siteConfig.associateTag).
  */
-export function cleanAmazonAffiliateUrl(rawUrl, fallbackTag = siteConfig.associateTag) {
-  const trimmed = (rawUrl || '').trim();
+export function cleanAmazonAffiliateUrl(rawInput, fallbackTag = siteConfig.associateTag) {
+  const extracted = extractFirstUrl(rawInput);
   let parsed;
   try {
-    parsed = new URL(trimmed);
+    parsed = new URL(extracted);
   } catch {
-    return trimmed;
+    return extracted;
   }
-  if (!isAmazonHost(parsed.hostname)) return trimmed;
+  if (!isAmazonHost(parsed.hostname)) return extracted;
 
-  const isShort = /^(amzn\.to|amzn\.in|a\.co)$/i.test(parsed.hostname);
-  if (isShort) {
-    return `${parsed.protocol}//${parsed.hostname}${parsed.pathname}`;
+  if (isAmazonShortHost(parsed.hostname)) {
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    return `https://${parsed.hostname.toLowerCase()}${cleanPath}`;
   }
 
-  const tag = parsed.searchParams.get('tag') || fallbackTag;
-  const asin = extractAsin(trimmed);
+  const rawTag = parsed.searchParams.get('tag') || '';
+  const tag = rawTag && rawTag !== 'yourtag-21' ? rawTag : fallbackTag;
+  const asin = extractAsin(extracted);
   if (asin) {
-    const out = new URL(`${parsed.protocol}//${parsed.hostname}/dp/${asin}`);
+    const host = parsed.hostname.toLowerCase().replace(/^m\./, 'www.');
+    const out = new URL(`https://${host}/dp/${asin}`);
     if (tag) out.searchParams.set('tag', tag);
     return out.toString();
   }
 
-  const keep = new URL(`${parsed.protocol}//${parsed.hostname}${parsed.pathname}`);
+  const keep = new URL(`https://${parsed.hostname.toLowerCase()}${parsed.pathname}`);
   const searchQuery = parsed.searchParams.get('k');
   if (searchQuery) keep.searchParams.set('k', searchQuery);
   if (tag) keep.searchParams.set('tag', tag);
@@ -37,30 +50,32 @@ export function cleanAmazonAffiliateUrl(rawUrl, fallbackTag = siteConfig.associa
 }
 
 /**
- * Builds an ULTRA-SHORT, zero-backend, zero-GitHub-Actions shareable Vega Finds URL.
- * Works immediately for ANY product on ANY device via hash routing (#/go?...) — never 404s!
+ * Builds an ultra-short, instant, zero-backend, zero-GitHub-Actions Vega Finds link.
+ * Works immediately via hash routing (#/go?...) on GitHub Pages — never 404s.
  *
- * Examples:
- *   - ASIN link   -> https://aravinds2006.github.io/vega-finds/#/go?a=B08N5WRWNW&tag=vegafinds-21&t=Filter+Coffee+500g
+ * Supported formats:
+ *   - ASIN link   -> https://aravinds2006.github.io/vega-finds/#/go?a=B08N5WRWNW&t=Filter+Coffee
  *   - amzn.to     -> https://aravinds2006.github.io/vega-finds/#/go?s=3AbCdEf&t=Daily+Soap
+ *   - amzn.in/d/  -> https://aravinds2006.github.io/vega-finds/#/go?s=d%2F3AbCdEf&h=amzn.in&t=Daily+Soap
  *   - Other link  -> https://aravinds2006.github.io/vega-finds/#/go?u=https%3A%2F%2Fwww.amazon.in%2F...
  */
-export function buildShortGoLink(rawUrl, originBase, customTitle = '') {
+export function buildShortGoLink(rawInput, originBase, customTitle = '') {
   const base = (originBase || siteConfig.siteUrl).replace(/\/$/, '');
-  const trimmed = (rawUrl || '').trim();
+  const extracted = extractFirstUrl(rawInput);
   const params = new URLSearchParams();
 
   let parsed;
   try {
-    parsed = new URL(trimmed);
+    parsed = new URL(extracted);
   } catch {
-    return `${base}/#/go?u=${encodeURIComponent(trimmed)}`;
+    return '';
   }
 
-  const title = (customTitle || extractProductNameFromUrl(trimmed) || '').trim().slice(0, 80);
-  const isShort = /^(amzn\.to|amzn\.in|a\.co)$/i.test(parsed.hostname);
+  if (!isAmazonHost(parsed.hostname)) return '';
 
-  if (isShort) {
+  const title = (customTitle || extractProductNameFromUrl(extracted) || '').trim().slice(0, 80);
+
+  if (isAmazonShortHost(parsed.hostname)) {
     const code = parsed.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
     const hostKey = parsed.hostname.toLowerCase();
     params.set('s', code);
@@ -69,12 +84,15 @@ export function buildShortGoLink(rawUrl, originBase, customTitle = '') {
     return `${base}/#/go?${params.toString()}`;
   }
 
-  const asin = extractAsin(trimmed);
-  const tag = parsed.searchParams.get('tag') || siteConfig.associateTag;
+  const asin = extractAsin(extracted);
+  const rawTag = parsed.searchParams.get('tag') || '';
+  const tag = rawTag && rawTag !== 'yourtag-21' ? rawTag : siteConfig.associateTag;
+  const hostKey = parsed.hostname.toLowerCase().replace(/^m\./, 'www.');
+
   if (asin) {
     params.set('a', asin);
-    if (parsed.hostname.toLowerCase() !== 'www.amazon.in') {
-      params.set('h', parsed.hostname.toLowerCase());
+    if (hostKey !== 'www.amazon.in') {
+      params.set('h', hostKey);
     }
     if (tag && tag !== siteConfig.associateTag) {
       params.set('tag', tag);
@@ -83,37 +101,49 @@ export function buildShortGoLink(rawUrl, originBase, customTitle = '') {
     return `${base}/#/go?${params.toString()}`;
   }
 
-  const cleaned = cleanAmazonAffiliateUrl(trimmed, tag);
+  const cleaned = cleanAmazonAffiliateUrl(extracted, tag);
   params.set('u', cleaned);
   if (title) params.set('t', title);
   return `${base}/#/go?${params.toString()}`;
 }
 
 /**
- * Decodes a #/go?... link back into a full, compliant Vega Finds Product Showcase object
- * (NEVER blind-redirects — always shows original disclosure & product summary + CTA).
+ * Decodes a #/go?... link into a clean, Amazon-compliant referral page object.
+ * Supports amzn.in/d/... paths (including slashes!) safely.
  */
 export function decodeGoLink(searchString) {
-  const params = new URLSearchParams(searchString || '');
+  const cleanSearch = (searchString || '').replace(/^\?/, '');
+  if (!cleanSearch) return null;
+
+  const params = new URLSearchParams(cleanSearch);
   const asin = (params.get('a') || '').trim().toUpperCase();
-  const shortCode = (params.get('s') || '').trim();
-  const host = (params.get('h') || '').trim();
+  const shortCode = (params.get('s') || '').trim().replace(/^\/+/, '').replace(/\/+$/, '');
+  const host = (params.get('h') || '').trim().toLowerCase();
   const rawU = (params.get('u') || '').trim();
-  const tag = (params.get('tag') || siteConfig.associateTag).trim();
+  const rawTag = (params.get('tag') || '').trim();
+  const tag = rawTag && rawTag !== 'yourtag-21' ? rawTag : siteConfig.associateTag;
   const customTitle = (params.get('t') || '').trim();
 
   let affiliateUrl = '';
+  let isShortlink = false;
+
   if (asin && /^[A-Z0-9]{10}$/.test(asin)) {
     const safeHost = host && isAmazonHost(host) ? host : 'www.amazon.in';
     affiliateUrl = `https://${safeHost}/dp/${asin}?tag=${encodeURIComponent(tag)}`;
-  } else if (shortCode && /^[A-Za-z0-9_-]{3,32}$/.test(shortCode)) {
-    const safeHost = host && isAmazonHost(host) ? host : 'amzn.to';
+  } else if (
+    shortCode &&
+    !shortCode.includes('..') &&
+    /^[A-Za-z0-9/_-]{2,64}$/.test(shortCode)
+  ) {
+    const safeHost = host && isAmazonShortHost(host) ? host : 'amzn.to';
     affiliateUrl = `https://${safeHost}/${shortCode}`;
+    isShortlink = true;
   } else if (rawU) {
     try {
-      const check = new URL(rawU);
+      const check = new URL(extractFirstUrl(rawU));
       if (isAmazonHost(check.hostname)) {
-        affiliateUrl = cleanAmazonAffiliateUrl(rawU, tag);
+        affiliateUrl = cleanAmazonAffiliateUrl(check.toString(), tag);
+        isShortlink = isAmazonShortHost(check.hostname);
       }
     } catch {
       return null;
@@ -122,7 +152,10 @@ export function decodeGoLink(searchString) {
 
   if (!affiliateUrl) return null;
 
-  const title = customTitle || extractProductNameFromUrl(affiliateUrl) || (asin ? `Recommended Amazon.in Product (${asin})` : 'Recommended Amazon.in Product');
+  const title =
+    customTitle ||
+    extractProductNameFromUrl(affiliateUrl) ||
+    (asin ? `Amazon.in Product (${asin})` : 'Recommended Amazon.in Product');
   const categoryRule = detectCategory(`${title} ${affiliateUrl}`);
   const packContext = detectPackContext(title);
   const valueTier = inferValueTier(packContext, title);
@@ -130,42 +163,24 @@ export function decodeGoLink(searchString) {
 
   return {
     slug,
-    issueTag: `VERIFIED REFERRAL · ${categoryRule.label.toUpperCase()}`,
+    issueTag: `SHARED VIA ${siteConfig.brandName.toUpperCase()}`,
     category: categoryRule.key,
     categoryLabel: categoryRule.label,
     title,
-    subtitle: `Recommended by ${siteConfig.brandName} for everyday Tamil Nadu homes. Review the summary below and tap through to view live price, offers, and reviews directly on Amazon.in.`,
+    subtitle: `Tap below to view the exact product page, live price, discounts, and customer reviews directly on Amazon.in.`,
     valueTier,
     packContext,
     image: categoryRule.imageFor(title.toLowerCase()),
     ogImage: categoryRule.ogFor(title.toLowerCase()),
     affiliateUrl,
     asin: asin || undefined,
-    regionFocus: 'Tamil Nadu · India',
-    editorialStory: `This product was personally shared through ${siteConfig.brandName}. We keep our recommendation pages clean and honest—no fake star ratings, no outdated static prices, and no hidden redirects.`,
-    whyItMadeTheEdit: `Directly linked to the exact Amazon.in product page so you always see current pricing, seller ratings, and delivery availability for your pincode.`,
-    highlights: [
-      'Direct, uncloaked link to the official Amazon.in product page',
-      'Always check live price, offers & customer ratings on Amazon.in',
-      `Shared transparently via ${siteConfig.brandName} (${siteConfig.associateTag})`
-    ],
-    bestFor: 'Shoppers looking for a quick, trusted referral directly to the product page on Amazon.in.',
-    skipIf: 'You prefer browsing unrelated alternatives outside this referral.',
-    specNotes: {
-      build: 'View complete specifications, net weight, and ingredients directly on the official Amazon.in product listing.',
-      ritual: 'Check delivery date and subscribe-and-save offers for your Tamil Nadu pincode on Amazon.in.',
-      verdict: 'Tap "Check Latest Price on Amazon.in" to open the exact referred product page.'
-    },
-    craftScores: [
-      { label: 'Link Transparency', score: 100 },
-      { label: 'Amazon Compliance', score: 100 },
-      { label: 'Direct Checkout', score: 96 }
-    ],
+    isShortlink,
+    regionFocus: 'Direct Amazon.in Referral',
+    isReferralPage: true,
     isDraftPreview: true
   };
 }
 
-// Keep backward-compatible exports used by existing components
 export function encodeDraftToShareUrl(product, originBase) {
   return buildShortGoLink(product.affiliateUrl, originBase, product.title);
 }
@@ -173,7 +188,10 @@ export function encodeDraftToShareUrl(product, originBase) {
 export function decodeDraftFromParam(param) {
   if (!param) return null;
   try {
-    const padded = param.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(param.length / 4) * 4, '=');
+    const padded = param
+      .replace(/-/g, '+')
+      .replace(/_/g, '/')
+      .padEnd(Math.ceil(param.length / 4) * 4, '=');
     const parsed = JSON.parse(decodeURIComponent(escape(atob(padded))));
     if (!parsed?.u) return null;
     return decodeGoLink(new URLSearchParams({ u: parsed.u, t: parsed.t || '' }).toString());

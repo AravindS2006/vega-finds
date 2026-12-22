@@ -7,10 +7,9 @@ export default function EditorialHeader({ currentPath, navigate, savedCount, onO
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { path: '/', label: 'The Edit' },
-    { path: '/collections', label: 'Collections' },
-    { path: '/studio', label: 'Link Studio' },
-    { path: '/partner', label: 'Partner' },
+    { path: '/', label: 'Home' },
+    { path: '/collections', label: 'Bundles' },
+    { path: '/studio', label: 'Make Link' },
     { path: '/legal', label: 'Disclosures' }
   ];
 
@@ -23,7 +22,7 @@ export default function EditorialHeader({ currentPath, navigate, savedCount, onO
   return (
     <>
       <div className="disclosure-strip" role="note" aria-label="Affiliate disclosure">
-        <strong>{siteConfig.disclosureShort}</strong> Curated independently for Tamil Nadu homes — no static prices, no cloaked links.
+        <strong>{siteConfig.disclosureShort}</strong> Independent Tamil Nadu essentials &amp; Amazon.in referrals.
       </div>
       <header className="masthead">
         <div className="container masthead-inner">
@@ -54,13 +53,14 @@ export default function EditorialHeader({ currentPath, navigate, savedCount, onO
           <div className="header-actions">
             <button
               type="button"
-              className="icon-btn"
+              className="btn-primary"
               onClick={() => navigate('/studio')}
               id="header-studio-btn"
-              title="Paste affiliate link & generate share card"
+              style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem' }}
+              title="Convert any Amazon link into a Vega Finds link"
             >
               <Sparkles size={14} />
-              <span>Studio</span>
+              <span>Make Link</span>
             </button>
             <button
               type="button"

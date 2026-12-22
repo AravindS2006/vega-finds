@@ -14,15 +14,39 @@ const AMAZON_HOST_PATTERNS = [
 ];
 
 const ASIN_PATTERNS = [
-  /\/dp\/([A-Z0-9]{10})(?:[/?]|$)/i,
-  /\/gp\/product\/([A-Z0-9]{10})(?:[/?]|$)/i,
-  /\/product\/([A-Z0-9]{10})(?:[/?]|$)/i,
-  /\/exec\/obidos\/ASIN\/([A-Z0-9]{10})(?:[/?]|$)/i
+  /\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+  /\/gp\/product\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+  /\/gp\/aw\/d\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+  /\/product\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+  /\/exec\/obidos\/ASIN\/([A-Z0-9]{10})(?:[/?#]|$)/i
 ];
 
+/**
+ * Extracts the first usable URL even if the user pasted full share text from
+ * the Amazon mobile app (e.g. "Deal: Tata Tea https://amzn.in/d/abc1234")
+ * or omitted "https://" (e.g. "www.amazon.in/dp/B0...").
+ */
+export function extractFirstUrl(input) {
+  const raw = (input || '').trim();
+  if (!raw) return '';
+
+  const httpMatch = raw.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/i);
+  if (httpMatch) {
+    return httpMatch[0].replace(/[).,;!?]+$/, '');
+  }
+
+  const bareMatch = raw.match(/(?:www\.|m\.)?(?:amazon\.[a-z.]+|amzn\.to|amzn\.in|a\.co)\/[^\s<>"{}|\\^`[\]]*/i);
+  if (bareMatch) {
+    return `https://${bareMatch[0].replace(/[).,;!?]+$/, '')}`;
+  }
+
+  return raw;
+}
+
 export function extractAsin(rawUrl) {
+  const url = extractFirstUrl(rawUrl);
   for (const regex of ASIN_PATTERNS) {
-    const match = rawUrl.match(regex);
+    const match = url.match(regex);
     if (match && match[1]) return match[1].toUpperCase();
   }
   return null;
@@ -32,20 +56,24 @@ export function isAmazonHost(hostname) {
   return AMAZON_HOST_PATTERNS.some((pattern) => pattern.test(hostname));
 }
 
+export function isAmazonShortHost(hostname) {
+  return /^(amzn\.to|amzn\.in|a\.co)$/i.test(hostname);
+}
+
 export function validateAffiliateUrl(input) {
-  const trimmed = (input || '').trim();
-  if (!trimmed) {
-    return { valid: false, status: 'empty', message: 'Paste an Amazon.in or amzn.to affiliate link to validate.' };
+  const extracted = extractFirstUrl(input);
+  if (!extracted) {
+    return { valid: false, status: 'empty', message: 'Paste an Amazon.in, amzn.to, or amzn.in link.' };
   }
 
   let parsed;
   try {
-    parsed = new URL(trimmed);
+    parsed = new URL(extracted);
   } catch {
     return {
       valid: false,
       status: 'invalid-url',
-      message: 'That does not look like a valid URL. Include https:// at the start.'
+      message: 'That does not look like a valid Amazon link. Copy the full link from Amazon and paste it here.'
     };
   }
 
@@ -53,7 +81,7 @@ export function validateAffiliateUrl(input) {
     return {
       valid: false,
       status: 'invalid-protocol',
-      message: 'Only standard https:// links are supported.'
+      message: 'Only standard https:// Amazon links are supported.'
     };
   }
 
@@ -61,43 +89,74 @@ export function validateAffiliateUrl(input) {
     return {
       valid: false,
       status: 'non-amazon',
-      message: `Expected an Amazon domain (e.g. amazon.in or amzn.to). Found "${parsed.hostname}".`
+      message: `Please paste an Amazon link (amazon.in, amzn.to, or amzn.in). Found "${parsed.hostname}".`
     };
   }
 
-  const isShortlink = /^(amzn\.to|amzn\.in|a\.co)$/i.test(parsed.hostname);
+  const isShortlink = isAmazonShortHost(parsed.hostname);
+  const isAppShareShortlink = /^amzn\.in$/i.test(parsed.hostname);
   const tag = parsed.searchParams.get('tag') || '';
-  const asin = extractAsin(trimmed);
+  const asin = extractAsin(extracted);
   const warnings = [];
+  let effectiveTag = tag;
 
-  if (isShortlink) {
-    warnings.push('Shortlink detected (amzn.to). Verify inside Associates Central that it includes your active tracking tag.');
+  if (isAppShareShortlink) {
+    warnings.push(
+      `Amazon app shortlink (amzn.in) detected. Note: regular Amazon app "Share" links usually do NOT include your affiliate tag (${siteConfig.associateTag}). For commissions, use your SiteStripe link (amzn.to or full URL with ?tag=${siteConfig.associateTag}).`
+    );
+  } else if (isShortlink) {
+    // SiteStripe amzn.to / a.co links carry the tag server-side on Amazon's redirect
   } else if (!tag) {
-    warnings.push(`No "?tag=" parameter detected. Add your Associate ID (e.g. ?tag=${siteConfig.associateTag}) before publishing.`);
+    effectiveTag = siteConfig.associateTag;
+    warnings.push(
+      `No tracking tag found — we automatically attached your store ID (${siteConfig.associateTag}).`
+    );
   } else if (tag === 'yourtag-21') {
-    warnings.push(`Placeholder tag "yourtag-21" detected. Replace with your live tag (${siteConfig.associateTag}) before promoting.`);
+    effectiveTag = siteConfig.associateTag;
+    warnings.push(
+      `Placeholder tag replaced automatically with your live store ID (${siteConfig.associateTag}).`
+    );
   }
 
   const checks = [
     { id: 'domain', label: 'Approved Amazon domain', passed: true },
     { id: 'https', label: 'Secure HTTPS URL', passed: parsed.protocol === 'https:' },
-    { id: 'tag', label: isShortlink ? 'Shortlink (verify tag in SiteStripe)' : tag ? `Tracking tag: ${tag}` : 'Missing Associate tag', passed: isShortlink || Boolean(tag) },
-    { id: 'editorial', label: 'Lands on original editorial page (no cloaking)', passed: true }
+    {
+      id: 'tag',
+      label: isAppShareShortlink
+        ? 'Use SiteStripe link to earn commission'
+        : isShortlink
+          ? 'Shortlink (tag managed by Amazon SiteStripe)'
+          : `Tracking tag: ${effectiveTag}`,
+      passed: !isAppShareShortlink && Boolean(effectiveTag || isShortlink)
+    },
+    { id: 'editorial', label: 'Compliant referral page (no blind redirect)', passed: true }
   ];
+
+  let message;
+  if (isAppShareShortlink) {
+    message = warnings[0];
+  } else if (isShortlink) {
+    message = `Ready! Valid Amazon shortlink (${parsed.hostname}).`;
+  } else if (!tag || tag === 'yourtag-21') {
+    message = warnings[0];
+  } else {
+    message = `Verified affiliate link (tag: ${effectiveTag}).`;
+  }
 
   return {
     valid: true,
     status: warnings.length ? 'warning' : 'verified',
     hostname: parsed.hostname,
     isShortlink,
-    tag,
+    isAppShareShortlink,
+    tag: effectiveTag,
+    originalTag: tag,
     asin,
-    normalizedUrl: trimmed,
+    normalizedUrl: extracted,
     warnings,
     checks,
-    message: warnings.length
-      ? warnings[0]
-      : `Verified Amazon Associates link${tag ? ` (tag: ${tag})` : ''}.`
+    message
   };
 }
 
@@ -112,31 +171,24 @@ export function slugify(text) {
 }
 
 export function buildWhatsAppCaption(product, shareUrl) {
-  const highlights = (product.highlights || []).slice(0, 3).map((h) => `• ${h}`).join('\n');
+  const title = (product.title || 'Recommended product').trim();
   return [
-    `*${product.title}* — ${siteConfig.brandName}`,
+    `*${title}*`,
     '',
-    product.subtitle || '',
-    highlights ? `\n*Why it made the edit:*\n${highlights}` : '',
+    `Open here to check the latest price & details on Amazon.in:`,
+    shareUrl,
     '',
-    `Read the full showcase & check latest price on Amazon.in:\n${shareUrl}`,
-    '',
-    `_${siteConfig.asciSocialDisclosure}_`
-  ].filter((line) => line !== undefined).join('\n').trim();
+    `_${siteConfig.disclosureShort}_`
+  ].join('\n');
 }
 
 export function buildInstagramCaption(product, shareUrl) {
   return [
-    `${product.title} — added to the ${siteConfig.brandName} monthly edit.`,
+    `${product.title} — recommended by ${siteConfig.brandName}.`,
     '',
-    product.subtitle || '',
-    '',
-    product.bestFor ? `Best for: ${product.bestFor}` : '',
-    '',
-    `Full review & link via ${siteConfig.instagramHandle} bio or directly at:`,
     shareUrl,
     '',
-    '#VegaFinds #TamilNaduHomes #DailyEssentials #MaligaiEdit #IndianHomeFinds',
+    '#VegaFinds #TamilNaduHomes #DailyEssentials',
     siteConfig.asciSocialDisclosure
   ].filter(Boolean).join('\n');
 }
