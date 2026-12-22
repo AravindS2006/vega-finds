@@ -55,7 +55,7 @@ export default function ProductCard({ product, isSaved, onToggleSave, onOpenProd
           <a
             href={product.affiliateUrl}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="noopener sponsored"
             className="btn-primary retail-cta"
             onClick={() => trackEvent('outbound_click', product.slug, 'card')}
           >

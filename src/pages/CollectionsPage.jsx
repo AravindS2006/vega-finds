@@ -79,7 +79,7 @@ export default function CollectionsPage({ products, savedSlugs, onToggleSave, na
                   <a
                     href={item.affiliateUrl}
                     target="_blank"
-                    rel="noopener noreferrer sponsored"
+                    rel="noopener sponsored"
                     className="btn-dark"
                     style={{ marginTop: '0.5rem' }}
                   >

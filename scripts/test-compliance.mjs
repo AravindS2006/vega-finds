@@ -117,4 +117,22 @@ assert.equal(decodeGoLink('s=d/../../evil&h=amzn.in'), null);
 const studioSrc = fs.readFileSync(path.resolve('src/pages/LinkStudioPage.jsx'), 'utf8');
 assert.ok(!/github_pat|Personal Access Token/i.test(studioSrc), 'LinkStudioPage must NOT ask for GitHub tokens');
 
-console.log(`ALL TESTS PASSED (${products.length} products, ASIN, untagged auto-tag, amzn.to, amzn.in/d/, share-text, zero GitHub token).`);
+// 6. Ensure no sponsored outbound Amazon link uses noreferrer (must pass HTTP Referer to Amazon)
+const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf8');
+assert.ok(indexHtml.includes('name="referrer" content="strict-origin-when-cross-origin"'), 'Missing explicit referrer policy in index.html');
+
+function walkFiles(dir) {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out = out.concat(walkFiles(full));
+    else if (/\.(jsx?|tsx?)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+for (const file of walkFiles(path.resolve('src'))) {
+  const src = fs.readFileSync(file, 'utf8');
+  assert.ok(!/rel="[^"]*noreferrer[^"]*sponsored[^"]*"|rel="[^"]*sponsored[^"]*noreferrer[^"]*"/i.test(src), `Found noreferrer on sponsored link in ${file}`);
+}
+
+console.log(`ALL TESTS PASSED (${products.length} products, ASIN, untagged auto-tag, amzn.to, amzn.in/d/, share-text, zero GitHub token, Referer policy verified).`);

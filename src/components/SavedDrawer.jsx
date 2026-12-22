@@ -63,7 +63,7 @@ export default function SavedDrawer({ open, products, onClose, onRemove, onOpenP
                       <a
                         href={item.affiliateUrl}
                         target="_blank"
-                        rel="noopener noreferrer sponsored"
+                        rel="noopener sponsored"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', fontSize: '0.76rem', color: 'var(--accent-terracotta)', fontWeight: 600 }}
                       >
                         Amazon.in <ArrowUpRight size={12} />

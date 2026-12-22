@@ -215,7 +215,7 @@ export default function LinkStudioPage({ onNotify }) {
                     <a
                       href={cleanedAmazonUrl}
                       target="_blank"
-                      rel="noopener noreferrer sponsored"
+                      rel="noopener sponsored"
                       style={{ textDecoration: 'underline', fontWeight: 500 }}
                     >
                       {cleanedAmazonUrl}
@@ -365,7 +365,7 @@ export default function LinkStudioPage({ onNotify }) {
                       <a
                         href={item.dest}
                         target="_blank"
-                        rel="noopener noreferrer sponsored"
+                        rel="noopener sponsored"
                         className="icon-btn"
                         style={{ padding: '0.35rem 0.55rem' }}
                         title="Open Amazon destination"

@@ -93,7 +93,7 @@ export default function ProductDetailPage({
               <a
                 href={product.affiliateUrl}
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="noopener sponsored"
                 className="btn-primary"
                 id="referral-open-amazon-btn"
                 style={{ width: '100%', padding: '1rem 1.25rem', fontSize: '1rem' }}
@@ -208,7 +208,7 @@ export default function ProductDetailPage({
                 <a
                   href={product.affiliateUrl}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel="noopener sponsored"
                   className="btn-primary"
                   id="product-amazon-cta"
                   style={{ width: '100%' }}
@@ -368,7 +368,7 @@ export default function ProductDetailPage({
         <a
           href={product.affiliateUrl}
           target="_blank"
-          rel="noopener noreferrer sponsored"
+          rel="noopener sponsored"
           className="btn-primary"
           style={{ padding: '0.65rem 1rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
         >
