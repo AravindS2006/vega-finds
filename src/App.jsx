@@ -22,6 +22,7 @@ import MobileBottomNav from './components/MobileBottomNav.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ProductDetailPage from './pages/ProductDetailPage.jsx';
 import CollectionsPage from './pages/CollectionsPage.jsx';
+import GuidesPage from './pages/GuidesPage.jsx';
 import LinkStudioPage from './pages/LinkStudioPage.jsx';
 import PartnerPage from './pages/PartnerPage.jsx';
 import LegalPage from './pages/LegalPage.jsx';
@@ -180,6 +181,8 @@ export default function App() {
         navigate={navigate}
       />
     );
+  } else if (route.startsWith('/guides')) {
+    content = <GuidesPage products={catalog} navigate={navigate} />;
   } else if (route.startsWith('/studio')) {
     content = (
       <LinkStudioPage

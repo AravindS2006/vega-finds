@@ -15,6 +15,7 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [household, setHousehold] = useState(() => getHouseholdSize());
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const changeHousehold = (id) => {
     setHousehold(id);
@@ -52,6 +53,7 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
               className={`ledger-tab ${activeCategory === cat.id ? 'active' : ''}`}
               onClick={() => {
                 setActiveCategory(cat.id);
+                setVisibleCount(24);
                 document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
@@ -84,6 +86,7 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
+                  setVisibleCount(24);
                   if (activeCategory !== 'all' && e.target.value.trim()) setActiveCategory('all');
                 }}
               />
@@ -108,8 +111,8 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
                 <span>Vetted Staples</span>
               </div>
               <div>
-                <strong>100%</strong>
-                <span>Live Amazon.in Prices</span>
+                <strong>5</strong>
+                <span>Buying Guides</span>
               </div>
               <div>
                 <button type="button" className="metric-link-btn" onClick={onOpenSaved}>
@@ -127,7 +130,7 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
             />
             <div className="flagship-caption">
               <span>COVER · MODERN TAMIL NADU PANTRY</span>
-              <button type="button" onClick={() => navigate('/p/south-indian-filter-coffee-chicory-edit')}>
+              <button type="button" onClick={() => navigate('/p/roasted-8020-filter-coffee-powder')}>
                 Filter Coffee Edit →
               </button>
             </div>
@@ -199,37 +202,55 @@ export default function HomePage({ products, savedSlugs, onToggleSave, onAddBund
               </button>
             </div>
           ) : (
-            <div className="retail-grid">
-              {filtered.map((product) => (
-                <ProductCard
-                  key={product.slug}
-                  product={product}
-                  isSaved={savedSlugs.includes(product.slug)}
-                  onToggleSave={onToggleSave}
-                  onOpenProduct={(slug) => navigate(`/p/${slug}`)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="retail-grid">
+                {filtered.slice(0, visibleCount).map((product) => (
+                  <ProductCard
+                    key={product.slug}
+                    product={product}
+                    isSaved={savedSlugs.includes(product.slug)}
+                    onToggleSave={onToggleSave}
+                    onOpenProduct={(slug) => navigate(`/p/${slug}`)}
+                  />
+                ))}
+              </div>
+              {filtered.length > visibleCount && (
+                <div style={{ marginTop: '1.8rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={() => setVisibleCount((c) => c + 24)}
+                    id="load-more-products-btn"
+                  >
+                    Show More ({filtered.length - visibleCount} remaining)
+                  </button>
+                  <span className="eyebrow-mono" style={{ color: 'var(--ink-muted)' }}>
+                    Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} products
+                  </span>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
 
-      {/* STUDIO CALLOUT BAR */}
+      {/* STUDIO & GUIDES CALLOUT BAR */}
       <section className="dark-band">
         <div className="container studio-banner-row">
           <div>
-            <div className="eyebrow-mono" style={{ color: '#F59E0B' }}>Creator &amp; Agency Tool</div>
+            <div className="eyebrow-mono" style={{ color: '#F59E0B' }}>Buying Guides &amp; Link Tool</div>
             <h2 className="display-title" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)', marginTop: '0.25rem' }}>
-              Paste any Amazon.in link — auto-write, publish &amp; share in seconds.
+              Compare essentials side by side — or create a WhatsApp referral link.
             </h2>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <button type="button" className="btn-primary" onClick={() => navigate('/studio')}>
-              <Sparkles size={15} />
-              <span>Open Link Studio</span>
+            <button type="button" className="btn-primary" onClick={() => navigate('/guides')}>
+              <span>Read Buying Guides</span>
+              <ArrowRight size={15} />
             </button>
-            <button type="button" className="btn-ghost-dark" onClick={() => navigate('/collections')}>
-              Monthly Bundles
+            <button type="button" className="btn-ghost-dark" onClick={() => navigate('/studio')}>
+              <Sparkles size={15} />
+              <span>Make Link</span>
             </button>
           </div>
         </div>

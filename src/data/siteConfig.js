@@ -24,9 +24,12 @@ export const siteConfig = {
   categories: [
     { id: 'all', label: 'All Finds' },
     { id: 'brews', label: 'Coffee & Tea' },
-    { id: 'bath', label: 'Soaps & Bath' },
-    { id: 'laundry', label: 'Detergents & Home' },
+    { id: 'oils', label: 'Oils & Ghee' },
+    { id: 'grains', label: 'Rice & Millets' },
+    { id: 'dals', label: 'Dals & Breakfast' },
+    { id: 'spices', label: 'Spices & Podis' },
+    { id: 'bath', label: 'Soaps & Care' },
     { id: 'oral', label: 'Oral Care' },
-    { id: 'pantry', label: 'Kitchen Staples' }
+    { id: 'laundry', label: 'Laundry & Home' }
   ]
 };

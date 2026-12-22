@@ -75,8 +75,9 @@ for (const product of products) {
 
 // 2. Pre-render core static routes for direct navigation without 404
 const routes = [
-  { slug: 'collections', title: 'Maligai Collections & Comparisons — Vega Finds', desc: `Curated monthly Tamil Nadu grocery baskets and comparisons. ${disclosure}` },
-  { slug: 'studio', title: 'Creator Link Studio — Vega Finds', desc: `Convert Amazon.in affiliate links into compliant Vega Finds share links and Instagram Story cards. ${disclosure}` },
+  { slug: 'collections', title: 'Maligai Bundles & Comparisons — Vega Finds', desc: `Curated monthly Tamil Nadu grocery baskets and comparisons. ${disclosure}` },
+  { slug: 'guides', title: 'Buying Guides & Comparison Guides — Vega Finds', desc: `Original Tamil Nadu grocery buying guides: filter coffee, cold-pressed oils, rice grains, and detergents. ${disclosure}` },
+  { slug: 'studio', title: 'Affiliate Link Tool — Vega Finds', desc: `Convert Amazon.in affiliate links into compliant Vega Finds referral links for WhatsApp. ${disclosure}` },
   { slug: 'partner', title: 'Brand Partnerships — Vega Finds', desc: `Collaborate with Vega Finds on editorial showcases for Tamil Nadu households. ${disclosure}` },
   { slug: 'legal', title: 'Disclosures & Privacy — Vega Finds', desc: `${disclosure} Transparency, editorial standards, and privacy policy.` }
 ];

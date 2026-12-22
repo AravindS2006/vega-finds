@@ -8,6 +8,7 @@ export default function EditorialHeader({ currentPath, navigate, savedCount, onO
 
   const navItems = [
     { path: '/', label: 'Home' },
+    { path: '/guides', label: 'Guides' },
     { path: '/collections', label: 'Bundles' },
     { path: '/studio', label: 'Make Link' },
     { path: '/legal', label: 'Disclosures' }

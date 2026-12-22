@@ -4,8 +4,8 @@ import ProductCard from '../components/ProductCard.jsx';
 
 export default function CollectionsPage({ products, savedSlugs, onToggleSave, navigate }) {
   const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
-  const coffee = bySlug['south-indian-filter-coffee-chicory-edit'];
-  const tea = bySlug['strong-assam-ctc-cardamom-morning-tea'];
+  const coffee = bySlug['roasted-8020-filter-coffee-powder'];
+  const tea = bySlug['strong-assam-ctc-tea-dust'];
 
   return (
     <main>

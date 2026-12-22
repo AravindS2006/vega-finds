@@ -1,0 +1,92 @@
+[
+  {
+    "id": "filter-coffee-buying-guide",
+    "tag": "BUYING GUIDE 01 · BREWS",
+    "title": "80:20 vs 70:30 vs 100% Pure Arabica Filter Coffee",
+    "summary": "A practical Tamil Nadu kitchen guide to picking the right roast and chicory blend for brass-davara morning kaapi.",
+    "readTime": "4 min read",
+    "intro": "The biggest mistake when buying filter coffee online is grabbing a random ratio. Chicory adds thickness, darker color, and mellow sweetness — pure coffee delivers brighter aroma and cleaner bitterness.",
+    "comparisonRows": [
+      { "option": "80:20 Blend", "bestFor": "Everyday family morning kaapi", "strength": "Rich froth + balanced aroma", "slug": "roasted-8020-filter-coffee-powder" },
+      { "option": "70:30 Blend", "bestFor": "Strong hotel-style cups & joint families", "strength": "Thickest decoction, high cup yield", "slug": "7030-strong-chicory-filter-coffee" },
+      { "option": "100% Pure Arabica", "bestFor": "Purists & lightly sweetened milk coffee", "strength": "Floral aroma, zero chicory sweetness", "slug": "100-pure-arabica-filter-coffee" }
+    ],
+    "checklist": [
+      "Always buy medium-fine grind labeled for South Indian drip filters (not French press coarse).",
+      "In coastal Tamil Nadu humidity, keep opened packs inside an airtight stainless steel dabba.",
+      "Do not press the plunger too hard — gentle tamping avoids a stalled 30-minute drip."
+    ]
+  },
+  {
+    "id": "tamil-nadu-oils-comparison",
+    "tag": "COMPARISON 02 · OILS & GHEE",
+    "title": "Gingelly vs Coconut vs Groundnut Oil: What To Cook With",
+    "summary": "Stop using one generic oil for every dish. Match traditional cold-pressed oils to the exact Tamil Nadu recipes they elevate.",
+    "readTime": "5 min read",
+    "intro": "Each South Indian oil has a distinct smoke point and aroma. Keeping two core cooking oils plus pure cow ghee transforms everyday sambar, dosa, poriyal, and deep-frying.",
+    "comparisonRows": [
+      { "option": "Gingelly (Nallennai)", "bestFor": "Idli podi, kara kuzhambu, pickles, dosa", "strength": "Nutty depth & cooling balance", "slug": "cold-pressed-gingelly-nallennai-oil" },
+      { "option": "Virgin Coconut Oil", "bestFor": "Avial, coastal poriyal, hair & skin", "strength": "Light sweet fresh-coconut aroma", "slug": "cold-pressed-virgin-coconut-oil" },
+      { "option": "Groundnut Oil", "bestFor": "Vada, bajji, everyday stir-frying", "strength": "Higher smoke point & crisp fry", "slug": "wood-pressed-groundnut-oil" }
+    ],
+    "checklist": [
+      "Look for cold-pressed / wood-pressed (marachekku) extraction for finishing and podi oils.",
+      "Store bulk 5L tins in a cool cupboard and decant a week's supply into a glass dispenser.",
+      "Natural coconut oil turns solid below 24°C — that is normal purity, never spoilage."
+    ]
+  },
+  {
+    "id": "rice-grain-comparison-guide",
+    "tag": "BUYING GUIDE 03 · GRAINS",
+    "title": "Ponni Boiled vs Sona Masoori vs Seeraga Samba Rice",
+    "summary": "Choose the right aged grain for weekday sambar lunches, crisp fermented idlis, and Sunday biryani.",
+    "readTime": "4 min read",
+    "intro": "Aged rice (stored 6–12 months before milling) absorbs less stickiness and cooks into clean, separated grains. Pairing one daily lunch rice with dedicated idli rice cuts batter failures immediately.",
+    "comparisonRows": [
+      { "option": "Aged Ponni Boiled", "bestFor": "Daily sambar, rasam & curd rice", "strength": "Soft, fluffy, holds gravy cleanly", "slug": "aged-ponni-boiled-rice-5kg" },
+      { "option": "Idli Rice", "bestFor": "Soft idlis & crisp dosa batter", "strength": "High starch puff during fermentation", "slug": "traditional-idli-rice-5kg" },
+      { "option": "Seeraga Samba", "bestFor": "Dindigul & Ambur-style biryani", "strength": "Signature short-grain aroma", "slug": "seeraga-samba-biryani-rice" }
+    ],
+    "checklist": [
+      "Store 5kg/10kg bags in dry steel drums raised off the kitchen floor.",
+      "Drop a few dried neem leaves or red chillies inside to guard against pantry weevils.",
+      "Swap one dinner a week to Ragi, Thinai, or Samai for lighter everyday fiber."
+    ]
+  },
+  {
+    "id": "laundry-detergent-comparison",
+    "tag": "COMPARISON 04 · HOME CARE",
+    "title": "Front-Load Liquid vs Top-Load Liquid vs Powder Detergent",
+    "summary": "How to stop chalky white streaks on dark cottons, protect washing machine drums, and reduce monsoon clumping.",
+    "readTime": "3 min read",
+    "intro": "Using the wrong detergent format silently ruins both cotton dyes and washing machine pumps. Front-load machines need low-suds liquid formulas to rinse thoroughly with less water.",
+    "comparisonRows": [
+      { "option": "Front-Load Liquid", "bestFor": "Front-load machines & dark cottons", "strength": "Low foam, zero chalky residue", "slug": "front-load-liquid-laundry-detergent" },
+      { "option": "Top-Load Liquid", "bestFor": "Quick cold-water daily wash loads", "strength": "Fast dissolve, monsoon safe", "slug": "top-load-liquid-laundry-detergent" },
+      { "option": "Washing Powder", "bestFor": "Muddy mats & heavy bucket soaking", "strength": "Lowest cost per heavy load", "slug": "classic-detergent-washing-powder" }
+    ],
+    "checklist": [
+      "Measure with the dosing cap — excess detergent traps sweat odor inside shirt collars.",
+      "Refill pouches reduce plastic waste and usually cost less per litre than rigid jugs.",
+      "Keep detergent powder folded tightly closed during humid monsoon weeks."
+    ]
+  },
+  {
+    "id": "monthly-maligai-planner",
+    "tag": "CHECKLIST 05 · PLANNING",
+    "title": "How To Build a Zero-Waste Monthly Maligai Checklist",
+    "summary": "A simple 3-tier restock cadence (Monthly, Bi-Monthly, Quarterly) for Tamil Nadu couples, families of 4, and joint homes.",
+    "readTime": "3 min read",
+    "intro": "Buying every single item every month leads to stale spices and cluttered shelves. Splitting your departmental store order into three cycles keeps staples fresh and budgets predictable.",
+    "comparisonRows": [
+      { "option": "Monthly Core", "bestFor": "Filter coffee, tea, rice, oil, dals, detergent", "strength": "Never run out mid-week", "slug": "unpolished-toor-dal-thuvaram-paruppu" },
+      { "option": "Bi-Monthly Refill", "bestFor": "Toothpaste, shampoo, turmeric, millets", "strength": "Saves frequent small orders", "slug": "herbal-clove-mint-toothpaste" },
+      { "option": "Quarterly Pantry", "bestFor": "Pepper, hing, fenugreek, brushes, castor oil", "strength": "Peak aroma & zero waste", "slug": "whole-tellicherry-black-pepper" }
+    ],
+    "checklist": [
+      "Use the Add to List button across our 100-item catalog to save your personal household items.",
+      "Tap Share Monthly List on WhatsApp inside My List to coordinate cleanly at home.",
+      "Always verify live price, expiry/pack size, and seller rating on Amazon.in before checkout."
+    ]
+  }
+]
