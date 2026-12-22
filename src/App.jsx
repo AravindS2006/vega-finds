@@ -11,7 +11,7 @@ import {
   setSavedSlugs
 } from './utils/storage.js';
 import { stripBasePath, withBasePath } from './utils/path.js';
-import { decodeDraftFromParam } from './utils/shareLinkCodec.js';
+import { decodeDraftFromParam, decodeGoLink } from './utils/shareLinkCodec.js';
 import { trackEvent } from './utils/analytics.js';
 import EditorialHeader from './components/EditorialHeader.jsx';
 import EditorialFooter from './components/EditorialFooter.jsx';
@@ -34,8 +34,17 @@ function readRoute() {
   return stripBasePath(window.location.pathname).replace(/\/+$/, '') || '/';
 }
 
+function readRouteQuery() {
+  const hash = window.location.hash;
+  if (hash && hash.includes('?')) {
+    return hash.slice(hash.indexOf('?'));
+  }
+  return window.location.search || '';
+}
+
 export default function App() {
   const [route, setRoute] = useState(readRoute);
+  const [routeQuery, setRouteQuery] = useState(readRouteQuery);
   const [catalog, setCatalog] = useState(() => mergeCatalog(baseProducts));
   const [savedSlugs, setSavedSlugsState] = useState(() => getSavedSlugs());
   const [savedOpen, setSavedOpen] = useState(false);
@@ -43,7 +52,10 @@ export default function App() {
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    const onPop = () => setRoute(readRoute());
+    const onPop = () => {
+      setRoute(readRoute());
+      setRouteQuery(readRouteQuery());
+    };
     window.addEventListener('popstate', onPop);
     window.addEventListener('hashchange', onPop);
     return () => {
@@ -56,6 +68,7 @@ export default function App() {
     const target = withBasePath(path);
     window.history.pushState({}, '', target);
     setRoute(path === '/' ? '/' : path.replace(/\/+$/, ''));
+    setRouteQuery('');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -69,7 +82,6 @@ export default function App() {
   const handleAddProduct = (newProduct) => {
     const existingCustom = getCustomProducts().filter((p) => p.slug !== newProduct.slug);
     setCustomProducts([{ ...newProduct, isLocal: true }, ...existingCustom]);
-    // Also remove from deleted list if re-added
     setDeletedSlugs(getDeletedSlugs().filter((s) => s !== newProduct.slug));
     refreshCatalog();
   };
@@ -88,7 +100,7 @@ export default function App() {
     setDeletedSlugs([]);
     setProductOverrides({});
     refreshCatalog();
-    notify('Local changes reset to published GitHub catalog.');
+    notify('Local changes reset.');
   };
 
   const toggleSave = (slug) => {
@@ -116,13 +128,15 @@ export default function App() {
     [catalog, savedSlugs]
   );
 
-  const draftPreview = useMemo(() => {
-    if (!route.startsWith('/preview')) return null;
-    const params = new URLSearchParams(window.location.search);
-    return decodeDraftFromParam(params.get('d'));
-  }, [route]);
+  const goProduct = useMemo(() => {
+    if (route === '/go') return decodeGoLink(routeQuery);
+    if (route.startsWith('/preview')) {
+      const params = new URLSearchParams(routeQuery);
+      return decodeDraftFromParam(params.get('d'));
+    }
+    return null;
+  }, [route, routeQuery]);
 
-  // Track page view on product pages
   useEffect(() => {
     if (route.startsWith('/p/')) {
       const slug = route.replace('/p/', '').replace(/\/+$/, '');
@@ -131,7 +145,18 @@ export default function App() {
   }, [route]);
 
   let content;
-  if (route.startsWith('/p/')) {
+  if (route === '/go' || route.startsWith('/preview')) {
+    content = (
+      <ProductDetailPage
+        product={goProduct}
+        relatedProducts={catalog.slice(0, 3)}
+        isSaved={false}
+        onToggleSave={toggleSave}
+        onOpenShare={(prod, url) => setShareState({ open: true, product: prod, shareUrl: url })}
+        navigate={navigate}
+      />
+    );
+  } else if (route.startsWith('/p/')) {
     const slug = route.replace('/p/', '').replace(/\/+$/, '');
     const product = catalog.find((p) => p.slug === slug);
     const related = catalog.filter((p) => p.slug !== slug);
@@ -140,17 +165,6 @@ export default function App() {
         product={product}
         relatedProducts={related}
         isSaved={product ? savedSlugs.includes(product.slug) : false}
-        onToggleSave={toggleSave}
-        onOpenShare={(prod, url) => setShareState({ open: true, product: prod, shareUrl: url })}
-        navigate={navigate}
-      />
-    );
-  } else if (route.startsWith('/preview')) {
-    content = (
-      <ProductDetailPage
-        product={draftPreview}
-        relatedProducts={catalog.slice(0, 3)}
-        isSaved={false}
         onToggleSave={toggleSave}
         onOpenShare={(prod, url) => setShareState({ open: true, product: prod, shareUrl: url })}
         navigate={navigate}

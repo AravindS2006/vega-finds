@@ -59,4 +59,22 @@ assert.ok(auto.product.title.includes('Cothas'), `Expected auto-parsed title, go
 assert.ok(auto.product.editorialStory.length > 60, 'Expected auto-written editorial story');
 assert.equal(auto.product.highlights.length, 3, 'Expected 3 auto-written highlights');
 
-console.log(`ALL COMPLIANCE, OG, PWA & AUTO-WRITER CHECKS PASSED (${products.length} products verified).`);
+// 5. Verify zero-compute short #/go link codec roundtrip
+const { buildShortGoLink, decodeGoLink, cleanAmazonAffiliateUrl } = await import('../src/utils/shareLinkCodec.js');
+const messyUrl = 'https://www.amazon.in/Cothas-Filter-Coffee-500g/dp/B08N5WRWNW/ref=sr_1_5?crid=ABC&dib=XYZ&tag=vegafinds-21';
+const cleaned = cleanAmazonAffiliateUrl(messyUrl);
+assert.equal(cleaned, 'https://www.amazon.in/dp/B08N5WRWNW?tag=vegafinds-21');
+
+const shortAsinLink = buildShortGoLink(messyUrl, 'https://aravinds2006.github.io/vega-finds');
+assert.ok(shortAsinLink.includes('/#/go?a=B08N5WRWNW'), `Expected compact ASIN link, got: ${shortAsinLink}`);
+const decodedAsin = decodeGoLink(shortAsinLink.split('?')[1]);
+assert.equal(decodedAsin.affiliateUrl, 'https://www.amazon.in/dp/B08N5WRWNW?tag=vegafinds-21');
+assert.ok(decodedAsin.title.includes('Cothas'), `Expected title extracted, got: ${decodedAsin.title}`);
+
+const shortAmzn = buildShortGoLink('https://amzn.to/3AbCdEf', 'https://aravinds2006.github.io/vega-finds', 'Morning Tea');
+assert.ok(shortAmzn.includes('/#/go?s=3AbCdEf'), `Expected compact amzn.to link, got: ${shortAmzn}`);
+const decodedAmzn = decodeGoLink(shortAmzn.split('?')[1]);
+assert.equal(decodedAmzn.affiliateUrl, 'https://amzn.to/3AbCdEf');
+assert.equal(decodedAmzn.title, 'Morning Tea');
+
+console.log(`ALL COMPLIANCE, OG, PWA, AUTO-WRITER & SHORT-LINK CHECKS PASSED (${products.length} products verified).`);
