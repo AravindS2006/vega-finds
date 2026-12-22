@@ -28,23 +28,23 @@ import { resolveAsset } from '../utils/path.js';
 const DEMO_LINKS = [
   {
     label: 'Filter Coffee',
-    url: 'https://www.amazon.in/Cothas-Speciality-Blend-Filter-Coffee-500g/dp/B0EXAMPLE1?tag=yourtag-21'
+    url: 'https://www.amazon.in/Cothas-Speciality-Blend-Filter-Coffee-500g/dp/B0EXAMPLE1?tag=vegafinds-21'
   },
   {
     label: 'Assam Tea',
-    url: 'https://www.amazon.in/Strong-Assam-CTC-Cardamom-Tea-Powder-500g/dp/B0EXAMPLE2?tag=yourtag-21'
+    url: 'https://www.amazon.in/Strong-Assam-CTC-Cardamom-Tea-Powder-500g/dp/B0EXAMPLE2?tag=vegafinds-21'
   },
   {
     label: 'Sandalwood Soaps',
-    url: 'https://www.amazon.in/Cold-Processed-Sandalwood-Vetiver-Bath-Soap-Pack-of-4/dp/B0EXAMPLE3?tag=yourtag-21'
+    url: 'https://www.amazon.in/Cold-Processed-Sandalwood-Vetiver-Bath-Soap-Pack-of-4/dp/B0EXAMPLE3?tag=vegafinds-21'
   },
   {
     label: 'Front-Load Detergent',
-    url: 'https://www.amazon.in/Front-Load-Liquid-Laundry-Detergent-2L-Refill/dp/B0EXAMPLE4?tag=yourtag-21'
+    url: 'https://www.amazon.in/Front-Load-Liquid-Laundry-Detergent-2L-Refill/dp/B0EXAMPLE4?tag=vegafinds-21'
   },
   {
     label: 'Gingelly Oil',
-    url: 'https://www.amazon.in/Wood-Pressed-Gingelly-Sesame-Oil-1L/dp/B0EXAMPLE5?tag=yourtag-21'
+    url: 'https://www.amazon.in/Wood-Pressed-Gingelly-Sesame-Oil-1L/dp/B0EXAMPLE5?tag=vegafinds-21'
   }
 ];
 
@@ -178,14 +178,17 @@ export default function LinkStudioPage({ onNotify }) {
               <input
                 id="studio-affiliate-url"
                 type="url"
-                placeholder="https://www.amazon.in/Product-Name-500g/dp/B0EXAMPLE?tag=yourtag-21"
+                placeholder="https://www.amazon.in/Product-Name-500g/dp/B0EXAMPLE?tag=vegafinds-21"
                 value={rawUrl}
                 onChange={(e) => setRawUrl(e.target.value)}
                 onPaste={(e) => {
-                  const pasted = e.clipboardData.getData('text');
-                  if (pasted && pasted.includes('http')) {
+                  const pasted = (e.clipboardData.getData('text') || '').trim();
+                  if (pasted) {
+                    e.preventDefault();
                     setRawUrl(pasted);
-                    setTimeout(() => runAutoGenerate(pasted), 60);
+                    if (/^https?:\/\//i.test(pasted)) {
+                      runAutoGenerate(pasted);
+                    }
                   }
                 }}
                 style={{

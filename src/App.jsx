@@ -8,6 +8,7 @@ import EditorialFooter from './components/EditorialFooter.jsx';
 import SavedDrawer from './components/SavedDrawer.jsx';
 import ShareModal from './components/ShareModal.jsx';
 import PwaUpdateToast from './components/PwaUpdateToast.jsx';
+import MobileBottomNav from './components/MobileBottomNav.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ProductDetailPage from './pages/ProductDetailPage.jsx';
 import CollectionsPage from './pages/CollectionsPage.jsx';
@@ -122,6 +123,7 @@ export default function App() {
         savedSlugs={savedSlugs}
         onToggleSave={toggleSave}
         navigate={navigate}
+        onOpenSaved={() => setSavedOpen(true)}
       />
     );
   }
@@ -138,6 +140,13 @@ export default function App() {
       {content}
 
       <EditorialFooter navigate={navigate} />
+
+      <MobileBottomNav
+        currentPath={route}
+        savedCount={savedSlugs.length}
+        navigate={navigate}
+        onOpenSaved={() => setSavedOpen(true)}
+      />
 
       <SavedDrawer
         open={savedOpen}

@@ -5,8 +5,8 @@ export const siteConfig = {
   seasonLabel: 'DECEMBER EDIT · TAMIL NADU',
   region: 'Tamil Nadu, India',
   marketplaceDomain: 'amazon.in',
-  // Replace with your actual Amazon Associates tracking tag (e.g., "vegafinds-21")
-  associateTag: 'yourtag-21',
+  // Live Amazon Associates tracking tag
+  associateTag: 'vegafinds-21',
   // Exact mandatory disclosure required by Amazon Associates Operating Agreement
   disclosureShort: 'As an Amazon Associate I earn from qualifying purchases.',
   disclosureFull:

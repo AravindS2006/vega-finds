@@ -75,7 +75,7 @@ export function validateAffiliateUrl(input) {
   } else if (!tag) {
     warnings.push(`No "?tag=" parameter detected. Add your Associate ID (e.g. ?tag=${siteConfig.associateTag}) before publishing.`);
   } else if (tag === 'yourtag-21') {
-    warnings.push('Placeholder tag "yourtag-21" detected. Replace with your live Amazon Associates tag before promoting.');
+    warnings.push(`Placeholder tag "yourtag-21" detected. Replace with your live tag (${siteConfig.associateTag}) before promoting.`);
   }
 
   const checks = [

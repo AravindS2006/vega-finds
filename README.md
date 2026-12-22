@@ -10,7 +10,7 @@
 - **Progressive Web App (PWA):** Installable offline-ready app with Workbox caching and Android Web Share Target API support (share straight from Amazon app into `/studio`).
 
 ## Quick Setup
-1. Update your live Amazon Associates tag in [`src/data/siteConfig.js`](src/data/siteConfig.js) (`associateTag: 'yourtag-21'`).
+1. Your live Amazon Associates tag (`vegafinds-21`) is already configured in [`src/data/siteConfig.js`](src/data/siteConfig.js).
 2. Add or edit curated products in [`src/data/products.json`](src/data/products.json).
 3. Run locally:
    ```bash
